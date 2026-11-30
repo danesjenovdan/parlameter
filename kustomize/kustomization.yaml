@@ -33,16 +33,16 @@ resources:
 images:
   - name: parladata-slovenija
     newName: rg.fr-par.scw.cloud/djnd/parladata-slovenija
-    newTag: '8185e630aeb6ff6652cd3bbc73423d2cc7e10b25'
+    newTag: '70aacb54ed278dab747433acec640812de814066'
   - name: parlasolr-slovenija
     newName: rg.fr-par.scw.cloud/djnd/parlasolr-slovenija
-    newTag: '8185e630aeb6ff6652cd3bbc73423d2cc7e10b25'
+    newTag: '70aacb54ed278dab747433acec640812de814066'
   - name: parlacards-slovenija
     newName: rg.fr-par.scw.cloud/djnd/parlacards-slovenija
-    newTag: '8185e630aeb6ff6652cd3bbc73423d2cc7e10b25'
+    newTag: '70aacb54ed278dab747433acec640812de814066'
   - name: parlasite-slovenija
     newName: rg.fr-par.scw.cloud/djnd/parlasite-slovenija
-    newTag: '8185e630aeb6ff6652cd3bbc73423d2cc7e10b25'
+    newTag: '70aacb54ed278dab747433acec640812de814066'
   - name: parlassets-slovenija
     newName: rg.fr-par.scw.cloud/djnd/parlassets-slovenija
-    newTag: '8185e630aeb6ff6652cd3bbc73423d2cc7e10b25'
+    newTag: '70aacb54ed278dab747433acec640812de814066'
