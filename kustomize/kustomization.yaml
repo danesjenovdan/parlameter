@@ -30,16 +30,16 @@ resources:
 images:
   - name: parladata-slovenija-staging
     newName: rg.fr-par.scw.cloud/djnd/parladata-slovenija-staging
-    newTag: 'e54ac445874d28311b86e0e967ab873182bc0fe4'
+    newTag: '5a00ad94317815106acec9e04b25ffb6940fe213'
   - name: parlasolr-slovenija-staging
     newName: rg.fr-par.scw.cloud/djnd/parlasolr-slovenija-staging
-    newTag: 'e54ac445874d28311b86e0e967ab873182bc0fe4'
+    newTag: '5a00ad94317815106acec9e04b25ffb6940fe213'
   - name: parlacards-slovenija-staging
     newName: rg.fr-par.scw.cloud/djnd/parlacards-slovenija-staging
-    newTag: 'e54ac445874d28311b86e0e967ab873182bc0fe4'
+    newTag: '5a00ad94317815106acec9e04b25ffb6940fe213'
   - name: parlasite-slovenija-staging
     newName: rg.fr-par.scw.cloud/djnd/parlasite-slovenija-staging
-    newTag: 'e54ac445874d28311b86e0e967ab873182bc0fe4'
+    newTag: '5a00ad94317815106acec9e04b25ffb6940fe213'
   - name: parlassets-slovenija-staging
     newName: rg.fr-par.scw.cloud/djnd/parlassets-slovenija-staging
-    newTag: 'e54ac445874d28311b86e0e967ab873182bc0fe4'
+    newTag: '5a00ad94317815106acec9e04b25ffb6940fe213'
