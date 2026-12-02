@@ -156,4 +156,4 @@ def seed_summaries(document_tag="proposal"):
 
 def seed():
     seed_summaries(document_tag="proposal")
-    seed_summaries(document_tag="enacted")
+    # seed_summaries(document_tag="enacted")

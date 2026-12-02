@@ -72,3 +72,6 @@ class Summary(Timestampable):
 
     def __str__(self):
         return f"Summary for {', '.join(str(link) for link in self.links.all())}"
+
+    def has_all_parsable_links(self):
+        return not self.links.filter(is_parsable=False).exists()
