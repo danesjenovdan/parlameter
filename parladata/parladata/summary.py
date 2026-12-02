@@ -70,7 +70,9 @@ def make_summary(links_queryset) -> str | None:
         raise ValueError("No valid PDF data found for the provided links.")
     chat_model = _get_chat_model()
 
-    with open("/app/parladata/data/parlameter_povzetek_prompt.md", "r", encoding="utf-8") as f:
+    with open(
+        "/app/parladata/data/parlameter_povzetek_prompt.md", "r", encoding="utf-8"
+    ) as f:
         summary_prompt = f.read()
 
     response = chat_model.invoke(
