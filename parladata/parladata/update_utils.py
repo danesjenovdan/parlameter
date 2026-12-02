@@ -20,8 +20,8 @@ from parladata.models.person import Person
 from parladata.models.public_question import PublicPersonQuestion
 from parladata.models.session import Session
 from parladata.models.speech import Speech
-from parladata.models.vote import Vote
 from parladata.models.summary import Summary
+from parladata.models.vote import Vote
 
 """
 relativno navadno večino: (večina prisotnih poslancev; najpogostejši način odločanja),
@@ -124,9 +124,7 @@ def notify_editors_for_new_data():
         needs_editing=True, created_at__gte=previous_parse
     ).distinct("id")
 
-    new_summaries = Summary.objects.filter(
-        created_at__gte=previous_parse
-    )
+    new_summaries = Summary.objects.filter(created_at__gte=previous_parse)
 
     assert bool(editor_permission_group), "There's no editor permission group"
 
