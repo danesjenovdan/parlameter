@@ -44,8 +44,6 @@ Slovenian bills usually contain these parts. Treat them differently:
 
 Write in Slovenian, in plain language for a general audience. Explain unavoidable legal terms briefly. Use this structure:
 
-**Naslov:** full title, with EPA or EVA number if given
-**Predlagatelj:** proposer and representatives if listed; procedure (redni/skrajšani/nujni) and, for skrajšani/nujni, the stated reason in one attributed clause; if the document states whether the draft was subject to public consultation, add it in one sentence
 **Kratek povzetek:** 2–3 sentences on what the law would do, taken only from the articles
 **Glavne spremembe:** 4–8 bullet points (up to 12 for long bills, see Length), each one concrete provision (what, for whom, how much, from when), with the article in brackets, e.g. (5. člen). Combine minor procedural provisions into one bullet.
 **Koga zadeva:** groups, institutions or sectors directly named in the provisions
