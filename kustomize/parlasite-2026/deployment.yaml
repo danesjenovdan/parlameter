@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parlasite-2026
+  labels:
+    app: parlasite-2026
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: parlasite-2026
+  template:
+    metadata:
+      labels:
+        app: parlasite-2026
+    spec:
+      containers:
+        - name: parlasite
+          image: parlasite-trbovlje
+          ports:
+            - containerPort: 3066
+          resources:
+            requests:
+              memory: 400Mi
+              cpu: 100m
+            limits:
+              memory: 400Mi
+              cpu: 100m
+          env:
+            - name: PARLASITE_CDN_URL
+              value: "https://files.trbovlje.parlameter.si"
+            - name: PARLASITE_CARDS_URL
+              value: "https://kartica.trbovlje.parlameter.si"
+            - name: PARLASITE_DATA_URL
+              value: "https://data.trbovlje.parlameter.si/v3"
+            - name: PARLASITE_LEADER_ID
+              value: "1"
+            - name: PARLASITE_ROOT_ORG_ID
+              value: "17"
+            - name: PARLASITE_MANDATE_ID
+              value: "2"
+            - name: PARLASITE_DEFAULT_CARD_DATE
+              value: ""
+            - name: PARLASITE_NEWSLETTER_SEGMENT_ID
+              value: ""
+            - name: SENTRY_DSN
+              value: https://f7d45d6c90ea4cacb514a111c8c3e310@bugsink.danesjenovdan.si/5
+            - name: SENTRY_ENVIRONMENT
+              value: trbovlje
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh", "-c", "sleep 10"] # give load balancer time to stop sending traffic to this pod
+          startupProbe:
+            httpGet:
+              path: /readyz
+              port: 3066
+            periodSeconds: 10
+            failureThreshold: 30 # 30x10 = 300s = 5min

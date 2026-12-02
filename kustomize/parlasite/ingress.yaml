@@ -8,10 +8,10 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - trbovlje.parlameter.si
+        - 2022.trbovlje.parlameter.si
       secretName: parlasite-tls
   rules:
-    - host: trbovlje.parlameter.si
+    - host: 2022.trbovlje.parlameter.si
       http:
         paths:
           - path: /
