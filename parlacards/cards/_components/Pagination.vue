@@ -1,28 +1,40 @@
 <template>
-  <nav class="pagination-container">
+  <nav class="pagination-container" :aria-label="$t('pagination')">
     <ul class="pagination">
-      <li :class="['prev', { disabled: page === 1 }]" :disabled="page === 1">
-        <a href="#" aria-label="Previous" @click="pageChange($event, page - 1)">
+      <li v-if="page > 1" class="prev">
+        <button
+          :aria-label="$t('pagination-previous')"
+          @click="pageChange($event, page - 1)"
+        >
           <span aria-hidden="true">&laquo;</span>
-        </a>
+        </button>
       </li>
       <li
         v-for="pageNum in pagesDisplay"
         :key="pageNum"
         :class="{ active: pageNum === page }"
       >
-        <span v-if="pageNum < 0" class="separator">...</span>
-        <a v-else href="#" @click="pageChange($event, pageNum)">{{
-          pageNum
-        }}</a>
+        <span v-if="pageNum < 0" class="separator">…</span>
+        <button
+          v-else
+          :aria-label="
+            pageNum === page
+              ? $t('pagination-current-page', { page: pageNum })
+              : $t('pagination-page', { page: pageNum })
+          "
+          :aria-current="pageNum === page ? 'page' : null"
+          @click="pageChange($event, pageNum)"
+        >
+          <span>{{ pageNum }}</span>
+        </button>
       </li>
-      <li
-        :class="['next', { disabled: page >= pages }]"
-        :disabled="page >= pages"
-      >
-        <a href="#" aria-label="Next" @click="pageChange($event, page + 1)">
+      <li v-if="page < pages" class="next">
+        <button
+          :aria-label="$t('pagination-next')"
+          @click="pageChange($event, page + 1)"
+        >
           <span aria-hidden="true">&raquo;</span>
-        </a>
+        </button>
       </li>
     </ul>
   </nav>
@@ -98,59 +110,66 @@ export default {
   text-align: center;
 
   .pagination {
+    display: inline-flex;
+
     li {
-      a,
+      button,
       .separator {
-        border: none;
+        border: 1px solid colors.$tab-passive;
         border-radius: 50%;
         padding: 0;
         margin: 0 2px;
-        height: 24px;
-        width: 24px;
+        height: 28px;
+        width: 28px;
         display: flex;
         justify-content: center;
         align-items: center;
-        font-size: 12px;
-        background-color: colors.$tab-hover;
-        color: colors.$white;
+        font-size: 14px;
+        background: transparent;
+        color: colors.$link;
         line-height: 1;
+
+        &:focus-visible {
+          outline: 2px solid colors.$link;
+          outline-offset: 2px;
+        }
+
+        &:hover {
+          background-color: colors.$tab-hover;
+          color: colors.$white;
+        }
+
+        span {
+          margin-bottom: -2px;
+        }
       }
 
-      .separator {
+      .separator,
+      .separator:hover {
         background-color: transparent;
+        border-color: transparent;
         color: colors.$font-default;
       }
 
       &.prev,
       &.next {
-        a {
-          background-color: transparent;
-          color: colors.$first;
-          font-size: 28px;
-          padding-bottom: 5px;
-          font-weight: 300;
+        button {
+          font-size: 20px;
+          font-weight: 400;
           overflow: hidden;
+
+          span {
+            margin-bottom: 2px;
+          }
         }
       }
 
       &.active {
-        a,
-        a:hover {
+        button,
+        button:hover {
           background-color: colors.$tab-active;
-        }
-      }
-
-      a:hover {
-        background-color: colors.$tab-passive;
-        color: colors.$white;
-      }
-
-      &.disabled,
-      &[disabled] {
-        a,
-        a:hover {
-          background-color: transparent;
-          color: colors.$font-default;
+          color: colors.$white;
+          font-weight: 700;
         }
       }
     }
