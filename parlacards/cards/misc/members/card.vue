@@ -1,55 +1,59 @@
 <template>
   <card-wrapper ref="card" :header-config="headerConfig" max-height>
-    <template #generator>
-      <div class="party-list-generator">
-        <div class="row buttons-row">
-          <div class="col-md-12">
-            <blue-button-list v-model="currentAnalysis" :items="analyses" />
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-12 filters">
-            <div class="filter text-filter">
-              <search-field
-                v-model="textFilter"
-                @update:model-value="searchPeople"
-              />
-            </div>
-            <div class="filter parties">
-              <p-search-dropdown
-                v-model="groups"
-                :placeholder="partiesPlaceholder"
-                @update:model-value="searchPeopleImmediate"
-              />
-            </div>
-            <div v-if="showWorkingBodiesFilter" class="filter working-bodies">
-              <p-search-dropdown
-                v-model="workingBodies"
-                :placeholder="workingBodyPlaceholder"
-                @update:model-value="searchPeopleImmediate"
-              />
-            </div>
-            <div v-if="showDistrictsFilter" class="filter districts">
-              <p-search-dropdown
-                v-model="districts"
-                :placeholder="districtsPlaceholder"
-                @update:model-value="searchPeopleImmediate"
-              />
-            </div>
-            <div v-if="showGendersFilter" class="genders filter">
-              <striped-button
-                v-for="gender in genders"
-                :key="gender.id"
-                :selected="selectedGenderId === gender.id"
-                :class="['gender', gender.icon]"
-                color="for"
-                @click="selectGender(gender.id)"
-              />
-            </div>
-          </div>
+    <div class="filters">
+      <div class="filter-row analysis-filters">
+        <div class="filter buttons-filter">
+          <striped-button
+            v-for="analysis in analyses"
+            :key="analysis.id"
+            color="for"
+            :selected="currentAnalysis === analysis.id"
+            :small-text="analysis.label"
+            :is-uppercase="false"
+            @click="currentAnalysis = analysis.id"
+          />
         </div>
       </div>
-    </template>
+      <div class="filter-row member-filters">
+        <div class="filter text-filter">
+          <search-field
+            v-model="textFilter"
+            @update:model-value="searchPeople"
+          />
+        </div>
+        <div class="filter parties">
+          <p-search-dropdown
+            v-model="groups"
+            :placeholder="partiesPlaceholder"
+            @update:model-value="searchPeopleImmediate"
+          />
+        </div>
+        <div v-if="showWorkingBodiesFilter" class="filter working-bodies">
+          <p-search-dropdown
+            v-model="workingBodies"
+            :placeholder="workingBodyPlaceholder"
+            @update:model-value="searchPeopleImmediate"
+          />
+        </div>
+        <div v-if="showDistrictsFilter" class="filter districts">
+          <p-search-dropdown
+            v-model="districts"
+            :placeholder="districtsPlaceholder"
+            @update:model-value="searchPeopleImmediate"
+          />
+        </div>
+        <div v-if="showGendersFilter" class="genders filter">
+          <striped-button
+            v-for="gender in genders"
+            :key="gender.id"
+            :selected="selectedGenderId === gender.id"
+            :class="['gender', gender.icon]"
+            color="for"
+            @click="selectGender(gender.id)"
+          />
+        </div>
+      </div>
+    </div>
     <div v-if="isLoading" class="nalagalnik"></div>
     <template v-else>
       <sortable-table
@@ -598,61 +602,85 @@ export default {
 }
 
 .filters {
-  display: flex;
-  align-items: flex-end;
-  margin-top: 14px;
+  margin-bottom: 12px;
 
-  .filter:not(:last-child) {
-    margin-right: 10px;
-  }
-
-  .filter {
-    flex: 1;
-    display: block;
-    margin-left: 0;
-    max-width: 214px;
-  }
-
-  .search-field {
-    flex: 1.2;
-  }
-
-  .filter.genders {
+  .filter-row {
     display: flex;
-    flex: 0 1 auto;
-    margin-left: auto;
+    padding-bottom: 12px;
+  }
 
-    .gender {
-      width: 35px;
-      background-repeat: no-repeat;
-      background-position: center 14px;
-      background-size: 50%;
+  .analysis-filters {
+    .buttons-filter {
+      display: flex;
+      gap: 3px;
+      width: 100%;
 
-      &:not(:last-child) {
-        margin-right: 3px;
-      }
+      :deep(.striped-button) {
+        flex: 1;
+        height: auto;
+        min-height: 48px;
 
-      &.gender-m {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M63.472,6.5v10l12.957,0L63.584,29.345c-6.145-4.641-13.592-7.157-21.429-7.157c-9.524,0-18.479,3.709-25.214,10.444  C3.042,46.534,3.042,69.154,16.942,83.057C23.678,89.791,32.632,93.5,42.155,93.5c9.524,0,18.479-3.709,25.214-10.444  c12.7-12.702,13.789-32.677,3.281-46.636L83.5,23.571l-0.001,12.956h10L93.5,6.5L63.472,6.5z M60.298,75.985  C55.451,80.831,49.009,83.5,42.155,83.5c-6.853,0-13.296-2.669-18.142-7.514c-10.002-10.003-10.002-26.28-0.001-36.283  c4.847-4.846,11.289-7.515,18.143-7.515s13.296,2.668,18.142,7.515C70.3,49.706,70.3,65.982,60.298,75.985z"/></svg>');
-      }
-
-      &.gender-f {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M82.301,35.467C82.3,17.656,67.81,3.166,50.001,3.166c-17.812,0-32.302,14.49-32.302,32.301  c0,16.11,11.856,29.502,27.301,31.912v8.171h-9.189v10H45v8.284h10V85.55h9.189v-10H55v-8.171  C70.444,64.969,82.301,51.577,82.301,35.467z M27.699,35.467c0-12.297,10.005-22.301,22.302-22.301  c12.295,0,22.299,10.004,22.3,22.301c0,12.297-10.004,22.301-22.301,22.301S27.699,47.764,27.699,35.467z"/></svg>');
+        .small-text {
+          padding-block: 6px;
+          line-height: 1.2;
+        }
       }
     }
   }
 
-  @include breakpoints.respond-to(mobile) {
-    flex-wrap: wrap;
+  .member-filters {
+    .filter:not(:last-child) {
+      margin-right: 10px;
+    }
+
+    .filter {
+      flex: 1;
+      display: block;
+      margin-left: 0;
+      max-width: 214px;
+    }
 
     .search-field {
-      flex-basis: auto;
-      order: 1;
+      flex: 1.2;
     }
 
-    .filter.working-bodies,
-    .filter.districts {
-      display: none;
+    .filter.genders {
+      display: flex;
+      flex: 0 1 auto;
+      margin-left: auto;
+
+      .gender {
+        width: 35px;
+        background-repeat: no-repeat;
+        background-position: center 14px;
+        background-size: 50%;
+
+        &:not(:last-child) {
+          margin-right: 3px;
+        }
+
+        &.gender-m {
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M63.472,6.5v10l12.957,0L63.584,29.345c-6.145-4.641-13.592-7.157-21.429-7.157c-9.524,0-18.479,3.709-25.214,10.444  C3.042,46.534,3.042,69.154,16.942,83.057C23.678,89.791,32.632,93.5,42.155,93.5c9.524,0,18.479-3.709,25.214-10.444  c12.7-12.702,13.789-32.677,3.281-46.636L83.5,23.571l-0.001,12.956h10L93.5,6.5L63.472,6.5z M60.298,75.985  C55.451,80.831,49.009,83.5,42.155,83.5c-6.853,0-13.296-2.669-18.142-7.514c-10.002-10.003-10.002-26.28-0.001-36.283  c4.847-4.846,11.289-7.515,18.143-7.515s13.296,2.668,18.142,7.515C70.3,49.706,70.3,65.982,60.298,75.985z"/></svg>');
+        }
+
+        &.gender-f {
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M82.301,35.467C82.3,17.656,67.81,3.166,50.001,3.166c-17.812,0-32.302,14.49-32.302,32.301  c0,16.11,11.856,29.502,27.301,31.912v8.171h-9.189v10H45v8.284h10V85.55h9.189v-10H55v-8.171  C70.444,64.969,82.301,51.577,82.301,35.467z M27.699,35.467c0-12.297,10.005-22.301,22.302-22.301  c12.295,0,22.299,10.004,22.3,22.301c0,12.297-10.004,22.301-22.301,22.301S27.699,47.764,27.699,35.467z"/></svg>');
+        }
+      }
+    }
+
+    @include breakpoints.respond-to(mobile) {
+      flex-wrap: wrap;
+
+      .search-field {
+        flex-basis: auto;
+        order: 1;
+      }
+
+      .filter.working-bodies,
+      .filter.districts {
+        display: none;
+      }
     }
   }
 }
