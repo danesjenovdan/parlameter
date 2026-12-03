@@ -624,3 +624,8 @@ legislation-procedure-phases:
   druga obravnava - MDT: Druga obravnava matičnega delovnega telesa
   druga obravnava - DZ: Druga obravnava državnega zbora
   zakonodajni referendum: Zakonodajni referendum
+pagination: Oštevilčenje strani
+pagination-previous: Prejšnja stran
+pagination-next: Naslednja stran
+pagination-page: Stran {page}
+pagination-current-page: Stran {page}, trenutna stran
