@@ -86,7 +86,6 @@ import links from '@/_mixins/links.js';
 import { memberListContextUrl } from '@/_mixins/contextUrls.js';
 import { defaultHeaderConfig } from '@/_mixins/altHeaders.js';
 import { defaultOgImage } from '@/_mixins/ogImages.js';
-import BlueButtonList from '@/_components/BlueButtonList.vue';
 import PSearchDropdown from '@/_components/SearchDropdown.vue';
 import SearchField from '@/_components/SearchField.vue';
 import StripedButton from '@/_components/StripedButton.vue';
@@ -122,7 +121,6 @@ const analysesIDs = [
 export default {
   name: 'CardMiscMembers',
   components: {
-    BlueButtonList,
     PSearchDropdown,
     SearchField,
     StripedButton,
@@ -592,14 +590,6 @@ export default {
 
 <style lang="scss" scoped>
 @use 'parlassets/scss/breakpoints';
-
-.buttons-row {
-  margin-top: 14px;
-}
-
-.blue-button-list-item {
-  font-size: 12px;
-}
 
 .filters {
   margin-bottom: 12px;

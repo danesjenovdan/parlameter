@@ -81,7 +81,6 @@ import {
   legislationListContextUrl,
   sessionLegislationContextUrl,
 } from '@/_mixins/contextUrls.js';
-import BlueButtonList from '@/_components/BlueButtonList.vue';
 import SearchField from '@/_components/SearchField.vue';
 import StripedButton from '@/_components/StripedButton.vue';
 import SortableTable from '@/_components/SortableTable.vue';
@@ -94,7 +93,6 @@ import legislationStatus from '@/_helpers/legislationStatus.js';
 export default {
   name: 'Legislation',
   components: {
-    BlueButtonList,
     SearchField,
     StripedButton,
     SortableTable,
