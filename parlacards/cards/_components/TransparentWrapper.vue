@@ -1,8 +1,5 @@
 <template>
   <div>
-    <template v-if="hasGenerator && showGenerator">
-      <slot name="generator" />
-    </template>
     <div class="card-container transparent">
       <div class="card-content">
         <div v-cloak class="card-content-front">
@@ -17,12 +14,7 @@
 export default {
   name: 'TransparentWrapper',
   data() {
-    const { cardState } = this.$root.$options.contextData;
-
-    return {
-      hasGenerator: this.$slots.generator?.()?.length,
-      showGenerator: cardState?.generator,
-    };
+    return {};
   },
 };
 </script>
