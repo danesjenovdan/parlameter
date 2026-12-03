@@ -1,14 +1,18 @@
 <template>
   <card-wrapper :header-config="headerConfig" max-height>
-    <template #generator>
-      <div class="party-list-generator">
-        <div class="row buttons-row">
-          <div class="col-md-12">
-            <blue-button-list v-model="currentAnalysis" :items="analyses" />
-          </div>
-        </div>
+    <div class="filters">
+      <div class="filter buttons-filter">
+        <striped-button
+          v-for="analysis in analyses"
+          :key="analysis.id"
+          color="for"
+          :selected="currentAnalysis === analysis.id"
+          :small-text="analysis.label"
+          :is-uppercase="false"
+          @click="currentAnalysis = analysis.id"
+        />
       </div>
-    </template>
+    </div>
     <empty-state v-if="!processedPartyData?.length" />
     <ul v-else class="party-list">
       <li
@@ -44,7 +48,7 @@ import numberFormatter from '@/_helpers/numberFormatter.js';
 import { defaultHeaderConfig } from '@/_mixins/altHeaders.js';
 import { partyListContextUrl } from '@/_mixins/contextUrls.js';
 import { defaultOgImage } from '@/_mixins/ogImages.js';
-import BlueButtonList from '@/_components/BlueButtonList.vue';
+import StripedButton from '@/_components/StripedButton.vue';
 import EmptyState from '@/_components/EmptyState.vue';
 
 const analysesIDs = [
@@ -87,7 +91,7 @@ const analysesIDs = [
 export default {
   name: 'CardMiscGroups',
   components: {
-    BlueButtonList,
+    StripedButton,
     EmptyState,
   },
   mixins: [common, links, partyListContextUrl],
@@ -196,8 +200,27 @@ export default {
   min-height: 265px;
 }
 
-.buttons-row {
-  margin-top: 14px;
+.filters {
+  display: flex;
+  padding-bottom: 12px;
+  margin-bottom: 7px;
+
+  .buttons-filter {
+    display: flex;
+    gap: 3px;
+    width: 100%;
+
+    :deep(.striped-button) {
+      flex: 1;
+      height: auto;
+      min-height: 48px;
+
+      .small-text {
+        padding-block: 6px;
+        line-height: 1.2;
+      }
+    }
+  }
 }
 
 .party-list .labeled-chart {
