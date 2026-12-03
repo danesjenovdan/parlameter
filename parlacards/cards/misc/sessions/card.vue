@@ -43,7 +43,6 @@ import { defaultHeaderConfig } from '@/_mixins/altHeaders.js';
 // cancelableRequest is how we make requests to update the results
 import cancelableRequest from '@/_mixins/cancelableRequest.js';
 import PSearchDropdown from '@/_components/SearchDropdown.vue';
-import BlueButtonList from '@/_components/BlueButtonList.vue';
 import Pagination from '@/_components/Pagination.vue';
 import SortableTable from '@/_components/SortableTable.vue';
 import { SESSIONS_PER_PAGE } from '@/_helpers/constants.js';
@@ -55,7 +54,6 @@ export default {
   name: 'CardMiscSessions',
   components: {
     PSearchDropdown,
-    BlueButtonList,
     Pagination,
     SortableTable,
   },
