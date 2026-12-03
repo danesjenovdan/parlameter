@@ -16,41 +16,60 @@
       </div>
       <div class="filter-row member-filters">
         <div class="filter text-filter">
+          <label class="filter-label" for="filter-name-input">
+            {{ $t('name-search') }}
+          </label>
           <search-field
+            id="filter-name-input"
             v-model="textFilter"
             @update:model-value="searchPeople"
           />
         </div>
         <div class="filter parties">
+          <label class="filter-label" for="filter-parties-dropdown">
+            {{ $t('select-parties-placeholder') }}
+          </label>
           <p-search-dropdown
             v-model="groups"
-            :placeholder="partiesPlaceholder"
+            id="filter-parties-dropdown"
             @update:model-value="searchPeopleImmediate"
           />
         </div>
         <div v-if="showWorkingBodiesFilter" class="filter working-bodies">
+          <label class="filter-label" for="filter-working-bodies-dropdown">
+            {{ $t('select-working-body-placeholder') }}
+          </label>
           <p-search-dropdown
             v-model="workingBodies"
-            :placeholder="workingBodyPlaceholder"
+            id="filter-working-bodies-dropdown"
             @update:model-value="searchPeopleImmediate"
           />
         </div>
         <div v-if="showDistrictsFilter" class="filter districts">
+          <label class="filter-label" for="filter-districts-dropdown">
+            {{ $t('select-district-placeholder') }}
+          </label>
           <p-search-dropdown
             v-model="districts"
-            :placeholder="districtsPlaceholder"
+            id="filter-districts-dropdown"
             @update:model-value="searchPeopleImmediate"
           />
         </div>
         <div v-if="showGendersFilter" class="genders filter">
-          <striped-button
-            v-for="gender in genders"
-            :key="gender.id"
-            :selected="selectedGenderId === gender.id"
-            :class="['gender', gender.icon]"
-            color="for"
-            @click="selectGender(gender.id)"
-          />
+          <fieldset class="filter-fieldset">
+            <legend class="filter-label">{{ $t('gender') }}</legend>
+            <striped-radio
+              v-for="gender in genders"
+              :key="gender.id"
+              name="gender"
+              v-model="selectedGenderId"
+              :value="gender.id"
+              :small-text="gender.label"
+              :class="['gender', gender.icon]"
+              color="for"
+            >
+            </striped-radio>
+          </fieldset>
         </div>
       </div>
     </div>
@@ -89,6 +108,7 @@ import { defaultOgImage } from '@/_mixins/ogImages.js';
 import PSearchDropdown from '@/_components/SearchDropdown.vue';
 import SearchField from '@/_components/SearchField.vue';
 import StripedButton from '@/_components/StripedButton.vue';
+import StripedRadio from '@/_components/StripedRadio.vue';
 import SortableTable from '@/_components/SortableTable.vue';
 import Pagination from '@/_components/Pagination.vue';
 
@@ -124,6 +144,7 @@ export default {
     PSearchDropdown,
     SearchField,
     StripedButton,
+    StripedRadio,
     SortableTable,
     Pagination,
   },
@@ -156,10 +177,29 @@ export default {
     const membersPerPage = Array(pages);
     membersPerPage[initialPage - 1] = members;
 
-    const initialGenders = (cardState?.genders || '').split(',');
+    let initialGender = cardState?.gender || 'all';
+    if (!['all', 'he', 'she'].includes(initialGender)) {
+      initialGender = 'all';
+    }
     const genders = [
-      { id: 'he', icon: 'gender-m', selected: initialGenders.includes('he') },
-      { id: 'she', icon: 'gender-f', selected: initialGenders.includes('she') },
+      {
+        id: 'all',
+        icon: 'gender-all',
+        label: this.$t('everybody'),
+        selected: initialGender === 'all',
+      },
+      {
+        id: 'he',
+        icon: 'gender-m',
+        label: this.$t('gender-male'),
+        selected: initialGender === 'he',
+      },
+      {
+        id: 'she',
+        icon: 'gender-f',
+        label: this.$t('gender-female'),
+        selected: initialGender === 'she',
+      },
     ];
 
     // get current analysis or set default
@@ -238,6 +278,7 @@ export default {
       workingBodies,
       districts,
       genders,
+      selectedGenderId: initialGender,
       currentSort: cardState?.sort || 'name',
       currentSortOrder: cardState?.sortOrder || 'asc',
       showWorkingBodiesFilter: cardState?.showWorkingBodiesFilter !== 'false',
@@ -268,25 +309,6 @@ export default {
       const searchParams = new URLSearchParams(search);
       searchParams.set('analysis', this.currentAnalysis);
       return `${path}?${searchParams.toString()}`;
-    },
-    partiesPlaceholder() {
-      return this.selectedGroupIds.length > 0
-        ? this.$t('selected-placeholder', { num: this.selectedGroupIds.length })
-        : this.$t('select-parties-placeholder');
-    },
-    workingBodyPlaceholder() {
-      return this.selectedWorkingBodyIds.length > 0
-        ? this.$t('selected-placeholder', {
-            num: this.selectedWorkingBodyIds.length,
-          })
-        : this.$t('select-working-body-placeholder');
-    },
-    districtsPlaceholder() {
-      return this.selectedDistrictIds.length > 0
-        ? this.$t('selected-placeholder', {
-            num: this.selectedDistrictIds.length,
-          })
-        : this.$t('select-district-placeholder');
     },
     columns() {
       if (this.currentAnalysis === 'demographics') {
@@ -456,9 +478,6 @@ export default {
     selectedDistrictIds() {
       return this.districts.filter((d) => d.selected).map((d) => d.id);
     },
-    selectedGenderId() {
-      return this.genders.find((gender) => gender.selected)?.id;
-    },
     searchUrl() {
       const url = new URL(this.cardData.url);
 
@@ -467,7 +486,7 @@ export default {
 
       url.searchParams.set('members:page', this.page);
       url.searchParams.set('text', this.textFilter);
-      if (this.selectedGenderId) {
+      if (this.selectedGenderId && this.selectedGenderId !== 'all') {
         url.searchParams.set('preferred_pronoun', this.selectedGenderId);
       } else {
         url.searchParams.delete('preferred_pronoun');
@@ -511,6 +530,9 @@ export default {
     currentSortOrder() {
       this.searchPeopleImmediate();
     },
+    selectedGenderId() {
+      this.searchPeopleImmediate();
+    },
   },
   created() {
     defaultOgImage(this);
@@ -528,18 +550,6 @@ export default {
         this.currentSort = 'analysis';
         this.currentSortOrder = 'desc';
       }
-    },
-    selectGender(id) {
-      if (this.selectedGenderId === id) {
-        this.genders.forEach((g) => {
-          g.selected = false;
-        });
-      } else {
-        this.genders.forEach((g) => {
-          g.selected = g.id === id;
-        });
-      }
-      this.searchPeopleImmediate();
     },
     sortBy(sort) {
       if (this.currentSort === sort) {
@@ -630,6 +640,17 @@ export default {
       max-width: 214px;
     }
 
+    .filter-fieldset {
+      display: flex;
+    }
+
+    .filter-label {
+      display: block;
+      margin-bottom: 0;
+      border: none;
+      font-size: inherit;
+    }
+
     .search-field {
       flex: 1.2;
     }
@@ -655,6 +676,16 @@ export default {
 
         &.gender-f {
           background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M82.301,35.467C82.3,17.656,67.81,3.166,50.001,3.166c-17.812,0-32.302,14.49-32.302,32.301  c0,16.11,11.856,29.502,27.301,31.912v8.171h-9.189v10H45v8.284h10V85.55h9.189v-10H55v-8.171  C70.444,64.969,82.301,51.577,82.301,35.467z M27.699,35.467c0-12.297,10.005-22.301,22.302-22.301  c12.295,0,22.299,10.004,22.3,22.301c0,12.297-10.004,22.301-22.301,22.301S27.699,47.764,27.699,35.467z"/></svg>');
+        }
+
+        &.gender-m,
+        &.gender-f {
+          &:deep(.small-text) {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+          }
         }
       }
     }

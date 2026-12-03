@@ -144,6 +144,8 @@ previous-occupation: Prejšnje delovno mesto
 district: Okraj
 birth-date: Rojstni dan
 gender: Spol
+gender-male: Moški
+gender-female: Ženski
 social-media: Družbena omrežja
 analysis: Analiza
 vote-passed: Sprejet
@@ -629,3 +631,4 @@ pagination-previous: Prejšnja stran
 pagination-next: Naslednja stran
 pagination-page: Stran {page}
 pagination-current-page: Stran {page}, trenutna stran
+name-search: Išči po imenu
