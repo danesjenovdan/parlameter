@@ -1,8 +1,5 @@
 <template>
   <div>
-    <template v-if="hasGenerator && showGenerator">
-      <slot name="generator" />
-    </template>
     <div :class="['card-container', transitionClass]">
       <card-header :config="headerConfig" :current-back="currentBack" />
 
@@ -74,8 +71,6 @@ export default {
       currentBack: null,
       transitionClass: null,
       previousHeight: null,
-      hasGenerator: this.$slots.generator?.()?.length,
-      showGenerator: cardState?.generator,
       cardInfoKey: cardState?.cardInfoKey,
     };
   },
