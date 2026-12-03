@@ -1,5 +1,4 @@
 {
-  "generator": true,
   "showWorkingBodiesFilter": "true",
   "showDistrictsFilter": "true",
   "showGendersFilter": "true",
@@ -8,6 +7,5 @@
   "showDemographicsMandates": "true",
   "showDemographicsGroup": "true",
   "showExportButton": "true",
-  "hiddenAnalyses": "",
-  "analysis": "presence_votes"
+  "hiddenAnalyses": ""
 }

@@ -1,6 +1,6 @@
 {
-  "url": "https://parladata-slovenija.lb.djnd.si/v3/cards/misc/members/?id=137&members%3Aper_page=10&members%3Apage=1&text=&current_analysis=presence_votes&order_by=-presence_votes",
-  "id": "137",
+  "url": "https://data.parlameter.si/v3/cards/misc/members/?id=590",
+  "id": "590",
   "error": false,
   "data": {
     "results": {
@@ -30,14 +30,6 @@
           "is_in_coalition": true
         },
         {
-          "name": "Nova Slovenija - Krščanski demokrati",
-          "acronym": "NSi",
-          "slug": "7-nova-slovenija-krscanski-demokrati",
-          "color": "#8E7A86",
-          "classification": "pg",
-          "is_in_coalition": false
-        },
-        {
           "name": "Italijanska in madžarska narodna skupnost",
           "acronym": "IMNS",
           "slug": "10-italijanska-in-madzarska-narodna-skupnost",
@@ -54,31 +46,31 @@
           "is_in_coalition": true
         },
         {
-          "name": "Poslanska skupina nepovezanih poslancev",
-          "acronym": "NP",
-          "slug": "584-poslanska-skupina-nepovezanih-poslancev",
-          "color": "#31A8B1",
+          "name": "Nova Slovenija, Slovenska ljudska stranka, FOKUS Marka Lotriča",
+          "acronym": "NSi, SLS, FOKUS",
+          "slug": "591-nova-slovenija-slovenska-ljudska-stranka-fokus-marka-lotrica",
+          "color": "#8e7a86",
+          "classification": "pg",
+          "is_in_coalition": false
+        },
+        {
+          "name": "Državljansko gibanje Resni.ca",
+          "acronym": "Resni.ca",
+          "slug": "592-drzavljansko-gibanje-resnica",
+          "color": "#09a2cc",
+          "classification": "pg",
+          "is_in_coalition": false
+        },
+        {
+          "name": "Demokrati. Anžeta Logarja",
+          "acronym": "Demokrati",
+          "slug": "595-demokrati-anzeta-logarja",
+          "color": "#3f7ba3",
           "classification": "pg",
           "is_in_coalition": false
         }
       ],
       "working_bodies": [
-        {
-          "name": "Odbor za gospodarstvo",
-          "acronym": "Odbor za gospodarstvo",
-          "slug": "24-odbor-za-gospodarstvo",
-          "color": "#09A2CC",
-          "classification": "committee",
-          "is_in_coalition": false
-        },
-        {
-          "name": "Komisija za nadzor obveščevalnih in varnostnih služb",
-          "acronym": "Komisija za nadzor obveščevalnih in varnostnih služb",
-          "slug": "17-komisija-za-nadzor-obvescevalnih-in-varnostnih-sluzb",
-          "color": "#09A2CC",
-          "classification": "commission",
-          "is_in_coalition": false
-        },
         {
           "name": "Odbor za finance",
           "acronym": "Odbor za finance",
@@ -136,19 +128,19 @@
           "is_in_coalition": false
         },
         {
+          "name": "Kolegij predsednika Državnega zbora",
+          "acronym": "Kolegij predsednika Državnega zbora",
+          "slug": "15-kolegij-predsednika-drzavnega-zbora",
+          "color": "#09A2CC",
+          "classification": "council",
+          "is_in_coalition": false
+        },
+        {
           "name": "Komisija za peticije, človekove pravice in enake možnosti",
           "acronym": null,
           "slug": "92-komisija-za-peticije-clovekove-pravice-in-enake-moznosti",
           "color": "#09A2CC",
           "classification": "commission",
-          "is_in_coalition": false
-        },
-        {
-          "name": "Odbor za delo, družino, socialne zadeve in invalide",
-          "acronym": null,
-          "slug": "93-odbor-za-delo-druzino-socialne-zadeve-in-invalide",
-          "color": "#09A2CC",
-          "classification": "committee",
           "is_in_coalition": false
         },
         {
@@ -160,59 +152,19 @@
           "is_in_coalition": false
         },
         {
-          "name": "Odbor za notranje zadeve, javno upravo in lokalno samoupravo",
-          "acronym": null,
-          "slug": "97-odbor-za-notranje-zadeve-javno-upravo-in-lokalno-samoupravo",
-          "color": "#09A2CC",
+          "name": "Odbor za lokalno samoupravo, kohezijo in regionalni razvoj",
+          "acronym": "Odbor za lokalno samoupravo, kohezijo in regionalni razvoj",
+          "slug": "8061-odbor-za-lokalno-samoupravo-kohezijo-in-regionalni-razvoj",
+          "color": "#09a2cc",
           "classification": "committee",
           "is_in_coalition": false
         },
         {
-          "name": "Kolegij predsednice Državnega zbora",
-          "acronym": "Kolegij predsednice Državnega zbora",
-          "slug": "139-kolegij-predsednice-drzavnega-zbora",
+          "name": "Komisija za nadzor obveščevalnih in varnostnih služb",
+          "acronym": "Komisija za nadzor obveščevalnih in varnostnih služb",
+          "slug": "17-komisija-za-nadzor-obvescevalnih-in-varnostnih-sluzb",
           "color": "#09A2CC",
-          "classification": "council",
-          "is_in_coalition": false
-        },
-        {
-          "name": "Odbor za infrastrukturo, okolje in prostor",
-          "acronym": null,
-          "slug": "94-odbor-za-infrastrukturo-okolje-in-prostor",
-          "color": "#09A2CC",
-          "classification": "committee",
-          "is_in_coalition": false
-        },
-        {
-          "name": "Odbor za kmetijstvo, gozdarstvo in prehrano",
-          "acronym": null,
-          "slug": "95-odbor-za-kmetijstvo-gozdarstvo-in-prehrano",
-          "color": "#09A2CC",
-          "classification": "committee",
-          "is_in_coalition": false
-        },
-        {
-          "name": "Preiskovalna komisija o ugotavljanju zlorab in nezakonitosti pri gradnji povezovalnega kanala C0 na območju ljubljanskega vodonosnika Ljubljanskega polja",
-          "acronym": "Preiskovalna komisija o ugotavljanju zlorab in nezakonitosti pri gradnji povezovalnega kanala C0 na območju ljubljanskega vodonosnika Ljubljanskega polja",
-          "slug": "395-preiskovalna-komisija-o-ugotavljanju-zlorab-in-nezakonitosti-pri-gradnji-povezovalnega-kanala-c0-na-obmocju-ljubljanskega-vodonosnika-ljubljanskega-polja",
-          "color": "#09A2CC",
-          "classification": "investigative_commission",
-          "is_in_coalition": false
-        },
-        {
-          "name": "Preiskovalna komisija o ugotavljanju politične odgovornosti nosilcev javnih funkcij zaradi domnevnega nezakonitega financiranja političnih strank in strankarske politične propagande v medijih pred in med volitvami poslancev v Državni zbor leta 2022 s finančnimi sredstvi podjetij v državni lasti, državnih institucij ter subjektov iz tujine",
-          "acronym": "Preiskovalna komisija o ugotavljanju politične odgovornosti nosilcev javnih funkcij zaradi domnevnega nezakonitega financiranja političnih strank in strankarske politične propagande v medijih pred in med volitvami poslancev v Državni zbor leta 2022 s finančnimi sredstvi podjetij v državni lasti, državnih institucij ter subjektov iz tujine",
-          "slug": "220-preiskovalna-komisija-o-ugotavljanju-politicne-odgovornosti-nosilcev-javnih-funkcij-zaradi-domnevnega-nezakonitega-financiranja-politicnih-strank-in-strankarske-politicne-propagande-v-medijih-pred-in-med-volitvami-poslancev-v-drzavni-zbor-leta-2022-s-financnimi-sredstvi-podjetij-v-drzavni-lasti-drzavnih-institucij-ter-subjektov-iz-tujine",
-          "color": "#09A2CC",
-          "classification": "investigative_commission",
-          "is_in_coalition": false
-        },
-        {
-          "name": "Preiskovalna komisija o ugotavljanju morebitne politične odgovornosti nosilcev javnih funkcij zaradi suma nedopustnega političnega vmešavanja v delo policije in drugih pristojnih državnih organov s področij davkov in preprečevanja pranja denarja ter nedopustnega političnega vplivanja na potek oziroma izid posameznih predkazenskih in postopkov finančnega nadzora ter odkrivanja in preprečevanja pranja denarja",
-          "acronym": "Preiskovalna komisija o ugotavljanju morebitne politične odgovornosti nosilcev javnih funkcij zaradi suma nedopustnega političnega vmešavanja v delo policije in drugih pristojnih državnih organov s področij davkov in preprečevanja pranja denarja ter nedopustnega političnega vplivanja na potek oziroma izid posameznih predkazenskih in postopkov finančnega nadzora ter odkrivanja in preprečevanja pranja denarja",
-          "slug": "285-preiskovalna-komisija-o-ugotavljanju-morebitne-politicne-odgovornosti-nosilcev-javnih-funkcij-zaradi-suma-nedopustnega-politicnega-vmesavanja-v-delo-policije-in-drugih-pristojnih-drzavnih-organov-s-podrocij-davkov-in-preprecevanja-pranja-denarja-ter-nedopustnega-politicnega-vplivanja-na-potek-oziroma-izid-posameznih-predkazenskih-in-postopkov-financnega-nadzora-ter-odkrivanja-in-preprecevanja-pranja-denarja",
-          "color": "#09A2CC",
-          "classification": "investigative_commission",
+          "classification": "commission",
           "is_in_coalition": false
         },
         {
@@ -250,32 +202,96 @@
         {
           "name": "Odbor za zdravstvo",
           "acronym": "Odbor za zdravstvo",
-          "slug": "33-odbor-za-zdravstvo",
+          "slug": "33-odbor-za-zdravje",
           "color": "#09A2CC",
           "classification": "committee",
           "is_in_coalition": false
         },
         {
-          "name": "Preiskovalna komisija o ugotavljanju domnevnega finančnega izčrpavanja podjetja GEN-I, domnevno spornih praks v zvezi s podjetjem STAR SOLAR d.o.o., domnevnega nezakonitega financiranja politične stranke GIBANJE SVOBODA in domnevnega nezakonitega financiranja volilne kampanje GIBANJA SVOBODA za redne volitve poslancev v Državni zbor Republike Slovenije leta 2022",
-          "acronym": "Preiskovalna komisija o ugotavljanju domnevnega finančnega izčrpavanja podjetja GEN-I, domnevno spornih praks v zvezi s podjetjem STAR SOLAR d.o.o., domnevnega nezakonitega financiranja politične stranke GIBANJE SVOBODA in domnevnega nezakonitega financiranja volilne kampanje GIBANJA SVOBODA za redne volitve poslancev v Državni zbor Republike Slovenije leta 2022",
-          "slug": "402-preiskovalna-komisija-o-ugotavljanju-domnevnega-financnega-izcrpavanja-podjetja-gen-i-domnevno-spornih-praks-v-zvezi-s-podjetjem-star-solar-doo-domnevnega-nezakonitega-financiranja-politicne-stranke-gibanje-svoboda-in-domnevnega-nezakonitega-financiranja-volilne-kampanje-gibanja-svoboda-za-redne-volitve-poslancev-v-drzavni-zbor-republike-slovenije-leta-2022",
+          "name": "Odbor za gospodarstvo, delo in šport",
+          "acronym": "Odbor za gospodarstvo, delo in šport",
+          "slug": "24-odbor-za-gospodarstvo-delo-in-sport",
           "color": "#09A2CC",
-          "classification": "investigative_commission",
+          "classification": "committee",
           "is_in_coalition": false
         },
         {
-          "name": "Preiskovalna komisija o ugotavljanju in oceni dejanskega stanja o primerih ukradenih otrok",
-          "acronym": "Preiskovalna komisija o ugotavljanju in oceni dejanskega stanja o primerih ukradenih otrok",
-          "slug": "404-preiskovalna-komisija-o-ugotavljanju-in-oceni-dejanskega-stanja-o-primerih-ukradenih-otrok",
+          "name": "Preiskovalna komisija za ugotovitev dejanskega stanja in morebitne vloge ter politične odgovornosti posameznih nosilcev javnih funkcij iz zakonodajne in izvršilne veje oblasti zaradi domnevnega sodelovanja s tujo zasebno obveščevalno agencijo Black Cube ter preiskave, ki so jo opravili obveščevalno-varnostni organi in policija",
+          "acronym": "Preiskovalna komisija za ugotovitev dejanskega stanja in morebitne vloge ter politične odgovornosti posameznih nosilcev javnih funkcij iz zakonodajne in izvršilne veje oblasti zaradi domnevnega sodelovanja s tujo zasebno obveščevalno agencijo Black Cube ter preiskave, ki so jo opravili obveščevalno-varnostni organi in policija",
+          "slug": "8071-preiskovalna-komisija-za-ugotovitev-dejanskega-stanja-in-morebitne-vloge-ter-politicne-odgovornosti-posameznih-nosilcev-javnih-funkcij-iz-zakonodajne-in-izvrsilne-veje-oblasti-zaradi-domnevnega-sodelovanja-s-tujo-zasebno-obvescevalno-agencijo-black-cube-ter-preiskave-ki-so-jo-opravili-obvescevalno-varnostni-organi-in-policija",
           "color": "#09a2cc",
-          "classification": "investigative_commission",
+          "classification": "committee",
+          "is_in_coalition": false
+        },
+        {
+          "name": "Preiskovalna komisija o ugotavljanju dejanskega stanja in politične odgovornosti nosilcev javnih funkcij zaradi sumov obvodnega financiranja političnih strank, javnih funkcionarjev in povezanih podjetij",
+          "acronym": "Preiskovalna komisija o ugotavljanju dejanskega stanja in politične odgovornosti nosilcev javnih funkcij zaradi sumov obvodnega financiranja političnih strank, javnih funkcionarjev in povezanih podjetij",
+          "slug": "8072-preiskovalna-komisija-o-ugotavljanju-dejanskega-stanja-in-politicne-odgovornosti-nosilcev-javnih-funkcij-zaradi-sumov-obvodnega-financiranja-politicnih-strank-javnih-funkcionarjev-in-povezanih-podjetij",
+          "color": "#09a2cc",
+          "classification": "committee",
           "is_in_coalition": false
         },
         {
           "name": "Odbor za izobraževanje, znanost in mladino",
           "acronym": null,
-          "slug": "99-odbor-za-izobrazevanje-znanost-in-mladino",
+          "slug": "99-odbor-za-izobrazevanje-mladino-in-znanost",
           "color": "#09A2CC",
+          "classification": "committee",
+          "is_in_coalition": false
+        },
+        {
+          "name": "Odbor za demografijo, družino, socialne zadeve in invalide",
+          "acronym": null,
+          "slug": "93-odbor-za-demografijo-druzino-socialne-zadeve-in-invalide",
+          "color": "#09A2CC",
+          "classification": "committee",
+          "is_in_coalition": false
+        },
+        {
+          "name": "Preiskovalna komisija o ogrožanju energetske neodvisnosti Republike Slovenije, cenah električne energije in financiranju nevladnih organizacij",
+          "acronym": "Preiskovalna komisija o ogrožanju energetske neodvisnosti Republike Slovenije, cenah električne energije in financiranju nevladnih organizacij",
+          "slug": "8073-preiskovalna-komisija-o-ogrozanju-energetske-neodvisnosti-republike-slovenije-cenah-elektricne-energije-in-financiranju-nevladnih-organizacij",
+          "color": "#09a2cc",
+          "classification": "committee",
+          "is_in_coalition": false
+        },
+        {
+          "name": "Preiskovalna komisija o domnevni politični instrumentalizaciji in zlorabi obveščevalno-varnostnih ter preiskovalnih zmogljivosti države ter vplivanju na volitve",
+          "acronym": "Preiskovalna komisija o domnevni politični instrumentalizaciji in zlorabi obveščevalno-varnostnih ter preiskovalnih zmogljivosti države ter vplivanju na volitve",
+          "slug": "8074-preiskovalna-komisija-o-domnevni-politicni-instrumentalizaciji-in-zlorabi-obvescevalno-varnostnih-ter-preiskovalnih-zmogljivosti-drzave-ter-vplivanju-na-volitve",
+          "color": "#09a2cc",
+          "classification": "committee",
+          "is_in_coalition": false
+        },
+        {
+          "name": "Odbor za notranje zadeve, javno upravo in lokalno samoupravo",
+          "acronym": null,
+          "slug": "97-odbor-za-notranje-zadeve-in-javno-upravo",
+          "color": "#09A2CC",
+          "classification": "committee",
+          "is_in_coalition": false
+        },
+        {
+          "name": "Odbor za infrastrukturo in energetiko",
+          "acronym": null,
+          "slug": "94-odbor-za-infrastrukturo-in-energetiko",
+          "color": "#09A2CC",
+          "classification": "committee",
+          "is_in_coalition": false
+        },
+        {
+          "name": "Odbor za kmetijstvo, gozdarstvo in prehrano",
+          "acronym": null,
+          "slug": "95-odbor-za-kmetijstvo-gozdarstvo-in-prehransko-suverenost",
+          "color": "#09A2CC",
+          "classification": "committee",
+          "is_in_coalition": false
+        },
+        {
+          "name": "Odbor za okolje in prostor",
+          "acronym": "Odbor za okolje in prostor",
+          "slug": "603-odbor-za-okolje-in-prostor",
+          "color": "#09a2cc",
           "classification": "committee",
           "is_in_coalition": false
         }
@@ -288,7 +304,6 @@
           "classification": "district",
           "slug": "4-slovenske-konjice"
         },
-        { "name": "Ruše", "classification": "district", "slug": "5-ruse" },
         {
           "name": "Lendava",
           "classification": "district",
@@ -309,6 +324,11 @@
           "name": "Maribor IV",
           "classification": "district",
           "slug": "12-maribor-iv"
+        },
+        {
+          "name": "Ljubljana center",
+          "classification": "district",
+          "slug": "13-ljubljana-center"
         },
         {
           "name": "Celje II",
@@ -357,25 +377,26 @@
           "slug": "23-kranj-ii"
         },
         {
-          "name": "Ljubljana Vič - Rudnik II",
-          "classification": "district",
-          "slug": "24-ljubljana-vic-rudnik-ii"
-        },
-        {
           "name": "Ljubljana Vič - Rudnik III",
           "classification": "district",
           "slug": "25-ljubljana-vic-rudnik-iii"
         },
         {
-          "name": "Maribor VI",
+          "name": "Ljubljana - Šiška II",
           "classification": "district",
-          "slug": "26-maribor-vi"
+          "slug": "27-ljubljana-siska-ii"
         },
         {
-          "name": "Kočevje",
+          "name": "Ravne na Koroškem",
           "classification": "district",
-          "slug": "29-kocevje"
+          "slug": "28-ravne-na-koroskem"
         },
+        {
+          "name": "Nova Gorica II",
+          "classification": "district",
+          "slug": "30-nova-gorica-ii"
+        },
+        { "name": "Laško", "classification": "district", "slug": "32-lasko" },
         { "name": "Piran", "classification": "district", "slug": "33-piran" },
         { "name": "Idrija", "classification": "district", "slug": "34-idrija" },
         {
@@ -388,7 +409,6 @@
           "classification": "district",
           "slug": "36-murska-sobota-ii"
         },
-        { "name": "Sežana", "classification": "district", "slug": "37-sezana" },
         {
           "name": "Kranj III",
           "classification": "district",
@@ -415,30 +435,20 @@
           "slug": "44-logatec"
         },
         {
-          "name": "Vrhnika",
+          "name": "Domžale II",
           "classification": "district",
-          "slug": "45-vrhnika"
+          "slug": "46-domzale-ii"
         },
         {
           "name": "Domžale I",
           "classification": "district",
           "slug": "47-domzale-i"
         },
-        {
-          "name": "Maribor VII",
-          "classification": "district",
-          "slug": "51-maribor-vii"
-        },
-        { "name": "Kamnik", "classification": "district", "slug": "52-kamnik" },
+        { "name": "Tržič", "classification": "district", "slug": "50-trzic" },
         {
           "name": "Zagorje ob Savi",
           "classification": "district",
           "slug": "53-zagorje-ob-savi"
-        },
-        {
-          "name": "Radovljica II",
-          "classification": "district",
-          "slug": "54-radovljica-ii"
         },
         {
           "name": "Slovenska Bistrica",
@@ -446,16 +456,6 @@
           "slug": "55-slovenska-bistrica"
         },
         { "name": "Litija", "classification": "district", "slug": "56-litija" },
-        {
-          "name": "Grosuplje",
-          "classification": "district",
-          "slug": "57-grosuplje"
-        },
-        {
-          "name": "Ajdovščina",
-          "classification": "district",
-          "slug": "58-ajdovscina"
-        },
         {
           "name": "Maribor III",
           "classification": "district",
@@ -520,9 +520,9 @@
           "slug": "74-ljutomer"
         },
         {
-          "name": "Žalec I",
+          "name": "Ilirska Bistrica",
           "classification": "district",
-          "slug": "75-zalec-i"
+          "slug": "76-ilirska-bistrica"
         },
         {
           "name": "Celje I",
@@ -530,47 +530,131 @@
           "slug": "77-celje-i"
         },
         {
-          "name": "Ljubljana Šiška III",
+          "name": "Ljubljana Moste Polje I",
           "classification": "district",
-          "slug": "79-ljubljana-siska-iii"
+          "slug": "78-ljubljana-moste-polje-i"
+        },
+        {
+          "name": "Nova Gorica I",
+          "classification": "district",
+          "slug": "80-nova-gorica-i"
         }
       ],
-      "maximum_scores": { "presence_votes": 99.76613657623948 },
+      "maximum_scores": {},
       "members": [
         {
-          "slug": "10044-jernej-znidarsic",
-          "name": "Jernej Žnidaršič",
+          "slug": "11441-adrijana-kocjancic",
+          "name": "Adrijana Kocjančič",
           "honorific_prefix": null,
           "honorific_suffix": null,
           "preferred_pronoun": "he",
           "group": {
-            "name": "Svoboda",
-            "acronym": "Svoboda",
-            "slug": "138-svoboda",
-            "color": "#002F42",
+            "name": "Slovenska demokratska stranka",
+            "acronym": "SDS",
+            "slug": "2-slovenska-demokratska-stranka",
+            "color": "#679BBB",
             "classification": "pg",
-            "is_in_coalition": true
+            "is_in_coalition": false
           },
-          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/P426.png",
+          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/Adrijana_Kocjancic.jpg",
           "is_active": true,
           "results": {
             "mandates": 1,
-            "birth_date": "1980-08-08",
+            "birth_date": "1962-05-09",
             "education": "7",
             "districts": [
               {
-                "name": "Sevnica",
+                "name": "Ilirska Bistrica",
                 "classification": "district",
-                "slug": "68-sevnica"
+                "slug": "76-ilirska-bistrica"
               }
-            ],
-            "presence_votes": 99.76613657623948
+            ]
           }
         },
         {
-          "slug": "11296-mateja-zupan-josipovic",
-          "name": "Mateja Zupan Josipović",
+          "slug": "11438-aleksander-gungl",
+          "name": "Aleksander Gungl",
           "honorific_prefix": null,
+          "honorific_suffix": null,
+          "preferred_pronoun": "he",
+          "group": {
+            "name": "Nova Slovenija, Slovenska ljudska stranka, FOKUS Marka Lotriča",
+            "acronym": "NSi, SLS, FOKUS",
+            "slug": "591-nova-slovenija-slovenska-ljudska-stranka-fokus-marka-lotrica",
+            "color": "#8e7a86",
+            "classification": "pg",
+            "is_in_coalition": false
+          },
+          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/Aleksander_Gungl.jpg",
+          "is_active": true,
+          "results": {
+            "mandates": 1,
+            "birth_date": "1972-08-01",
+            "education": "7",
+            "districts": [
+              {
+                "name": "Lenart",
+                "classification": "district",
+                "slug": "61-lenart"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "81-aleksander-rebersek",
+          "name": "Aleksander Reberšek",
+          "honorific_prefix": null,
+          "honorific_suffix": null,
+          "preferred_pronoun": "he",
+          "group": {
+            "name": "Nova Slovenija, Slovenska ljudska stranka, FOKUS Marka Lotriča",
+            "acronym": "NSi, SLS, FOKUS",
+            "slug": "591-nova-slovenija-slovenska-ljudska-stranka-fokus-marka-lotrica",
+            "color": "#8e7a86",
+            "classification": "pg",
+            "is_in_coalition": false
+          },
+          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/P338.png",
+          "is_active": true,
+          "results": {
+            "mandates": 3,
+            "birth_date": "1980-10-09",
+            "education": "4",
+            "districts": [
+              {
+                "name": "Žalec II",
+                "classification": "district",
+                "slug": "73-zalec-ii"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "11456-aleksander-storek",
+          "name": "Aleksander Štorek",
+          "honorific_prefix": null,
+          "honorific_suffix": null,
+          "preferred_pronoun": "he",
+          "group": null,
+          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/Aleksander_Storek.jpg",
+          "is_active": true,
+          "results": {
+            "mandates": 1,
+            "birth_date": "1965-01-29",
+            "education": "5",
+            "districts": [
+              {
+                "name": "Celje II",
+                "classification": "district",
+                "slug": "14-celje-ii"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "108-alenka-bratusek",
+          "name": "Alenka Bratušek",
+          "honorific_prefix": "mag.",
           "honorific_suffix": null,
           "preferred_pronoun": "she",
           "group": {
@@ -581,85 +665,145 @@
             "classification": "pg",
             "is_in_coalition": true
           },
-          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/Mateja_Zupan_Josipovic.jpg",
+          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/sab-mag-alenka-bratusek.jpg",
+          "is_active": true,
+          "results": {
+            "mandates": 4,
+            "birth_date": "1970-03-31",
+            "education": "8/1",
+            "districts": [
+              {
+                "name": "Kranj I",
+                "classification": "district",
+                "slug": "9-kranj-i"
+              },
+              {
+                "name": "Kranj II",
+                "classification": "district",
+                "slug": "23-kranj-ii"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "47-alenka-jeraj",
+          "name": "Alenka Jeraj",
+          "honorific_prefix": null,
+          "honorific_suffix": null,
+          "preferred_pronoun": "she",
+          "group": {
+            "name": "Slovenska demokratska stranka",
+            "acronym": "SDS",
+            "slug": "2-slovenska-demokratska-stranka",
+            "color": "#679BBB",
+            "classification": "pg",
+            "is_in_coalition": false
+          },
+          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/P029.png",
+          "is_active": true,
+          "results": {
+            "mandates": 6,
+            "birth_date": "1973-02-23",
+            "education": "5",
+            "districts": [
+              {
+                "name": "Ljubljana Vič - Rudnik I",
+                "classification": "district",
+                "slug": "60-ljubljana-vic-rudnik-i"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "3089-ales-hojs",
+          "name": "Aleš Hojs",
+          "honorific_prefix": null,
+          "honorific_suffix": null,
+          "preferred_pronoun": "he",
+          "group": {
+            "name": "Slovenska demokratska stranka",
+            "acronym": "SDS",
+            "slug": "2-slovenska-demokratska-stranka",
+            "color": "#679BBB",
+            "classification": "pg",
+            "is_in_coalition": false
+          },
+          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/Ales_Hojs.jpg",
           "is_active": true,
           "results": {
             "mandates": 1,
-            "birth_date": null,
+            "birth_date": "1961-12-12",
+            "education": "7",
+            "districts": [
+              {
+                "name": "Ljubljana Vič - Rudnik IV",
+                "classification": "district",
+                "slug": "67-ljubljana-vic-rudnik-iv"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "11521-ana-cajhen",
+          "name": "Ana Cajhen",
+          "honorific_prefix": null,
+          "honorific_suffix": null,
+          "preferred_pronoun": "she",
+          "group": {
+            "name": "Demokrati. Anžeta Logarja",
+            "acronym": "Demokrati",
+            "slug": "595-demokrati-anzeta-logarja",
+            "color": "#3f7ba3",
+            "classification": "pg",
+            "is_in_coalition": false
+          },
+          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/AnaCajhen.jpg",
+          "is_active": true,
+          "results": {
+            "mandates": 1,
+            "birth_date": "1987-06-04",
             "education": null,
             "districts": [
               {
-                "name": "Domžale I",
+                "name": "Domžale II",
                 "classification": "district",
-                "slug": "47-domzale-i"
+                "slug": "46-domzale-ii"
               }
-            ],
-            "presence_votes": 99.55947136563877
+            ]
           }
         },
         {
-          "slug": "11188-janja-rednjak",
-          "name": "Janja Rednjak",
+          "slug": "99-andrej-cernigoj",
+          "name": "Andrej Černigoj",
           "honorific_prefix": null,
           "honorific_suffix": null,
-          "preferred_pronoun": "she",
+          "preferred_pronoun": "he",
           "group": {
-            "name": "Socialni demokrati",
-            "acronym": "SD",
-            "slug": "4-socialni-demokrati",
-            "color": "#B3422E",
+            "name": "Nova Slovenija, Slovenska ljudska stranka, FOKUS Marka Lotriča",
+            "acronym": "NSi, SLS, FOKUS",
+            "slug": "591-nova-slovenija-slovenska-ljudska-stranka-fokus-marka-lotrica",
+            "color": "#8e7a86",
             "classification": "pg",
-            "is_in_coalition": true
+            "is_in_coalition": false
           },
-          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/Janja_Rednjak.jpg",
+          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/nsi-andrej-cernigoj.jpg",
           "is_active": true,
           "results": {
-            "mandates": 1,
-            "birth_date": "1966-05-21",
-            "education": "6/1",
+            "mandates": 2,
+            "birth_date": "1983-04-12",
+            "education": "7",
             "districts": [
               {
-                "name": "Velenje II",
+                "name": "Ilirska Bistrica",
                 "classification": "district",
-                "slug": "71-velenje-ii"
+                "slug": "76-ilirska-bistrica"
               }
-            ],
-            "presence_votes": 99.55456570155901
+            ]
           }
         },
         {
-          "slug": "3808-ales-lipicnik",
-          "name": "Aleš Lipičnik",
-          "honorific_prefix": null,
-          "honorific_suffix": null,
-          "preferred_pronoun": null,
-          "group": {
-            "name": "Svoboda",
-            "acronym": "Svoboda",
-            "slug": "138-svoboda",
-            "color": "#002F42",
-            "classification": "pg",
-            "is_in_coalition": true
-          },
-          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/lipicnik.jpg",
-          "is_active": true,
-          "results": {
-            "mandates": 1,
-            "birth_date": "1963-09-12",
-            "education": null,
-            "districts": [
-              {
-                "name": "Kamnik",
-                "classification": "district",
-                "slug": "52-kamnik"
-              }
-            ],
-            "presence_votes": 99.43181818181819
-          }
-        },
-        {
-          "slug": "5973-teodor-uranic",
-          "name": "Teodor Uranič",
+          "slug": "11440-andrej-klemenc",
+          "name": "Andrej Klemenc",
           "honorific_prefix": null,
           "honorific_suffix": null,
           "preferred_pronoun": "he",
@@ -671,178 +815,27 @@
             "classification": "pg",
             "is_in_coalition": true
           },
-          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/P411.png",
+          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/Andrej_Klemenc.jpg",
           "is_active": true,
           "results": {
             "mandates": 1,
-            "birth_date": "1971-01-23",
-            "education": "7",
-            "districts": [
-              {
-                "name": "Zagorje ob Savi",
-                "classification": "district",
-                "slug": "53-zagorje-ob-savi"
-              }
-            ],
-            "presence_votes": 98.87507400828893
-          }
-        },
-        {
-          "slug": "5981-andreja-zivic",
-          "name": "Andreja Živic",
-          "honorific_prefix": null,
-          "honorific_suffix": null,
-          "preferred_pronoun": "she",
-          "group": {
-            "name": "Svoboda",
-            "acronym": "Svoboda",
-            "slug": "138-svoboda",
-            "color": "#002F42",
-            "classification": "pg",
-            "is_in_coalition": true
-          },
-          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/P417.png",
-          "is_active": true,
-          "results": {
-            "mandates": 1,
-            "birth_date": "1970-12-27",
+            "birth_date": "1962-01-13",
             "education": "6/2",
             "districts": [
               {
-                "name": "Sežana",
+                "name": "Ljubljana Šiška II",
                 "classification": "district",
-                "slug": "37-sezana"
+                "slug": "35-ljubljana-siska-ii"
               }
-            ],
-            "presence_votes": 98.87507400828893
-          }
-        },
-        {
-          "slug": "5958-tereza-novak",
-          "name": "Tereza Novak",
-          "honorific_prefix": null,
-          "honorific_suffix": null,
-          "preferred_pronoun": "she",
-          "group": {
-            "name": "Svoboda",
-            "acronym": "Svoboda",
-            "slug": "138-svoboda",
-            "color": "#002F42",
-            "classification": "pg",
-            "is_in_coalition": true
-          },
-          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/P397.png",
-          "is_active": true,
-          "results": {
-            "mandates": 1,
-            "birth_date": "1966-01-29",
-            "education": "7",
-            "districts": [
-              {
-                "name": "Ljubljana Bežigrad II",
-                "classification": "district",
-                "slug": "16-ljubljana-bezigrad-ii"
-              }
-            ],
-            "presence_votes": 98.72705743043221
-          }
-        },
-        {
-          "slug": "6016-bojan-cebela",
-          "name": "Bojan Čebela",
-          "honorific_prefix": null,
-          "honorific_suffix": null,
-          "preferred_pronoun": "he",
-          "group": {
-            "name": "Svoboda",
-            "acronym": "Svoboda",
-            "slug": "138-svoboda",
-            "color": "#002F42",
-            "classification": "pg",
-            "is_in_coalition": true
-          },
-          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/P419.jpg",
-          "is_active": true,
-          "results": {
-            "mandates": 1,
-            "birth_date": "1955-03-28",
-            "education": "6/1",
-            "districts": [
-              {
-                "name": "Vrhnika",
-                "classification": "district",
-                "slug": "45-vrhnika"
-              }
-            ],
-            "presence_votes": 98.48169097945818
-          }
-        },
-        {
-          "slug": "5947-robert-janev",
-          "name": "Robert Janev",
-          "honorific_prefix": null,
-          "honorific_suffix": null,
-          "preferred_pronoun": "he",
-          "group": {
-            "name": "Svoboda",
-            "acronym": "Svoboda",
-            "slug": "138-svoboda",
-            "color": "#002F42",
-            "classification": "pg",
-            "is_in_coalition": true
-          },
-          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/P386.png",
-          "is_active": true,
-          "results": {
-            "mandates": 1,
-            "birth_date": "1969-07-17",
-            "education": "7",
-            "districts": [
-              {
-                "name": "Izola",
-                "classification": "district",
-                "slug": "20-izola"
-              }
-            ],
-            "presence_votes": 98.13499111900533
-          }
-        },
-        {
-          "slug": "5970-katarina-stravs",
-          "name": "Katarina Štravs",
-          "honorific_prefix": null,
-          "honorific_suffix": null,
-          "preferred_pronoun": "she",
-          "group": {
-            "name": "Svoboda",
-            "acronym": "Svoboda",
-            "slug": "138-svoboda",
-            "color": "#002F42",
-            "classification": "pg",
-            "is_in_coalition": true
-          },
-          "image": "https://s3.fr-par.scw.cloud/parlameter/slovenija/P408.png",
-          "is_active": true,
-          "results": {
-            "mandates": 1,
-            "birth_date": "1981-05-23",
-            "education": "6/2",
-            "districts": [
-              {
-                "name": "Jesenice",
-                "classification": "",
-                "slug": "89-jesenice"
-              }
-            ],
-            "presence_votes": 97.69094138543517
+            ]
           }
         }
       ]
     },
     "mandate": {
-      "id": 2,
-      "description": "9. sklic DZ",
-      "beginning": "2022-05-13T00:00:01"
+      "id": 4,
+      "description": "10. sklic DZ",
+      "beginning": "2026-04-10T00:00:00"
     },
     "members:count": 90,
     "members:pages": 9,
