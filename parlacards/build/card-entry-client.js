@@ -36,6 +36,8 @@ Sentry.init({
     // Chrome on iOS
     '__gCrWeb',
     'Maximum call stack size exceeded',
+    /^Error: La$/,
+    /^La$/,
     // iOS WebView
     'window.webkit.messageHandlers',
     // Facebook and Instagram webviews
