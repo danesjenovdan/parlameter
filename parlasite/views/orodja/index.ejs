@@ -1,5 +1,7 @@
 <%- await include('../_partials/header.ejs') %>
 
+<h1 class="sr-only"><%= menuTitle %></h1>
+
 <div id="orodja-container">
   <div class="row">
     <div class="col-md-10 col-md-offset-1" id="about">
@@ -14,7 +16,7 @@
       <div class="tool-content obvestila">
         <a class="tool__overlay-link" href="/<%- sm.landing.tools %>/<%- sm.tools.notifications %>"><%- i18n('tools.notifications.title') %></a>
         <div class="img-circle circle"></div>
-        <h3 class="tool-title"><%- i18n('tools.notifications.title') %></h3>
+        <h2 class="tool-title"><%- i18n('tools.notifications.title') %></h2>
         <p class="tool-desc"><%- i18n('tools.notifications.text') %></p>
         <span class="tool-arrow"></span>
       </div>
@@ -23,7 +25,7 @@
       <div class="tool-content primerjalnik-glasovanj">
         <a class="tool__overlay-link" href="/<%- sm.landing.tools %>/<%- sm.tools.voteComparator %>"><%- i18n('tools.voteComparator.title') %></a>
         <div class="img-circle circle"></div>
-        <h3 class="tool-title"><%- i18n('tools.voteComparator.title') %></h3>
+        <h2 class="tool-title"><%- i18n('tools.voteComparator.title') %></h2>
         <p class="tool-desc"><%- i18n('tools.voteComparator.text') %></p>
         <span class="tool-arrow"></span>
       </div>
@@ -32,7 +34,7 @@
       <div class="tool-content enotnost">
         <a class="tool__overlay-link" href="/<%- sm.landing.tools %>/<%- sm.tools.unity %>"><%- i18n('tools.unity.title') %></a>
         <div class="img-circle circle"></div>
-        <h3 class="tool-title"><%- i18n('tools.unity.title') %></h3>
+        <h2 class="tool-title"><%- i18n('tools.unity.title') %></h2>
         <p class="tool-desc"><%- i18n('tools.unity.text') %></p>
         <span class="tool-arrow"></span>
       </div>
@@ -41,7 +43,7 @@
       <div class="tool-content parlamentarni-kompas">
         <a class="tool__overlay-link" href="/<%- sm.landing.tools %>/<%- sm.tools.compass %>"><%- i18n('tools.compass.title') %></a>
         <div class="img-circle circle"></div>
-        <h3 class="tool-title"><%- i18n('tools.compass.title') %></h3>
+        <h2 class="tool-title"><%- i18n('tools.compass.title') %></h2>
         <p class="tool-desc"><%- i18n('tools.compass.text') %></p>
         <span class="tool-arrow"></span>
       </div>
@@ -50,7 +52,7 @@
       <div class="tool-content skupine-besed">
         <a class="tool__overlay-link" href="/<%- sm.landing.tools %>/<%- sm.tools.wordGroups %>"><%- i18n('tools.wordGroups.title') %></a>
         <div class="img-circle circle"></div>
-        <h3 class="tool-title"><%- i18n('tools.wordGroups.title') %></h3>
+        <h2 class="tool-title"><%- i18n('tools.wordGroups.title') %></h2>
         <p class="tool-desc"><%- i18n('tools.wordGroups.text') %></p>
         <span class="tool-arrow"></span>
       </div>

@@ -34,12 +34,12 @@
     </template>
     <template v-else>
       <div class="card-header-border"></div>
-      <h1 v-if="currentBack === 'info'" v-t="'info.title'"></h1>
-      <h1 v-else-if="currentBack === 'embed'" v-t="'embed.title'"></h1>
-      <h1 v-else-if="currentBack === 'share'" v-t="'share.title'"></h1>
-      <h1 v-else-if="currentBack === 'previous'" v-t="'previous.title'"></h1>
-      <h1 v-else-if="currentBack === 'export'" v-t="'export.title'"></h1>
-      <h1 v-else>{{ config.title }}</h1>
+      <h2 v-if="currentBack === 'info'" v-t="'info.title'"></h2>
+      <h2 v-else-if="currentBack === 'embed'" v-t="'embed.title'"></h2>
+      <h2 v-else-if="currentBack === 'share'" v-t="'share.title'"></h2>
+      <h2 v-else-if="currentBack === 'previous'" v-t="'previous.title'"></h2>
+      <h2 v-else-if="currentBack === 'export'" v-t="'export.title'"></h2>
+      <h2 v-else>{{ config.title }}</h2>
     </template>
   </div>
 </template>

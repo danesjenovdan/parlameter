@@ -13,6 +13,7 @@ router.get(
       ogImageUrl: getOgImageUrl('generic', { title: i18n('menu.tools') }),
       activeMenu: 'tools',
       pageTitle: i18n('menu.tools'),
+      menuTitle: i18n('menu.tools'),
     });
   }),
 );
@@ -23,6 +24,7 @@ router.get(
     render('orodja/obvestila', {
       activeMenu: 'tool',
       pageTitle: i18n('tools.notifications.title'),
+      menuTitle: i18n('tools.notifications.title'),
       currentTool: 'obvestila',
       uid: req.query.uid || false,
       kid: req.query.kid || false,
@@ -37,6 +39,7 @@ router.get(
     render('orodja/primerjalnik-glasovanj', {
       activeMenu: 'tool',
       pageTitle: i18n('tools.voteComparator.title'),
+      menuTitle: i18n('tools.voteComparator.title'),
       currentTool: 'primerjalnik-glasovanj',
     });
   }),
@@ -48,6 +51,7 @@ router.get(
     render('orodja/enotnost', {
       activeMenu: 'tool',
       pageTitle: i18n('tools.unity.title'),
+      menuTitle: i18n('tools.unity.title'),
       currentTool: 'enotnost',
     });
   }),
@@ -59,6 +63,7 @@ router.get(
 //     render('orodja/parlamentarni-kompas', {
 //       activeMenu: 'tool',
 //       pageTitle: i18n('tools.compass.title'),
+//       menuTitle: i18n('tools.compass.title'),
 //       currentTool: 'parlamentarni-kompas',
 //     });
 //   }),
@@ -70,6 +75,7 @@ router.get(
 //     render('orodja/skupine-besed', {
 //       activeMenu: 'tool',
 //       pageTitle: i18n('tools.wordGroups.title'),
+//       menuTitle: i18n('tools.wordGroups.title'),
 //       currentTool: 'skupine-besed',
 //     });
 //   }),

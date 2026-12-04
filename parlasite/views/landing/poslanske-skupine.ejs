@@ -1,5 +1,7 @@
 <%- await include('../_partials/header.ejs') %>
 
+<h1 class="sr-only"><%= menuTitle %></h1>
+
 <%- fetchCard('/misc/groups/', rootOrgId, { "showExportButton": true }) %>
 
 <%- await include('../_partials/footer.ejs') %>

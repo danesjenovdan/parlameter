@@ -1,5 +1,7 @@
 <%- await include('../_partials/header.ejs') %>
 
+<h1 class="sr-only"><%= menuTitle %></h1>
+
 <div class="row">
   <div class="col-md-12">
     <%- fetchCard('/tools/comparator/', rootOrgId) %>

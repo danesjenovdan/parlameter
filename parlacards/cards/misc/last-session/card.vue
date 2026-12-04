@@ -8,7 +8,7 @@
     <div class="session-date">{{ formatDate(session.start_time) }}</div>
     <hr />
     <template v-if="tfidf.length > 0">
-      <div class="link">
+      <h3 class="link">
         <a
           :href="getSessionTranscriptLink(session)"
           class="funblue-light-hover"
@@ -16,7 +16,7 @@
           <span class="glyphicon glyphicon-comment"></span>
           <span v-t="'card.tfidf-title'"></span>
         </a>
-      </div>
+      </h3>
       <div class="columns">
         <bar-chart :data="chartRows1" :max="max" :total="total" />
         <bar-chart :data="chartRows2" :max="max" :total="total" />
@@ -24,24 +24,24 @@
       <hr />
     </template>
     <template v-if="attendance.length > 0">
-      <div class="link">
+      <h3 class="link">
         <span class="link-color">
           <span class="glyphicon glyphicon-comment"></span>
           <span v-t="'card.attendance-title'"></span>
         </span>
-      </div>
+      </h3>
       <div class="attendance">
         <attendance-by-groups :attendance="attendance" />
       </div>
       <hr />
     </template>
     <template v-if="votes.length > 0">
-      <div class="link">
+      <h3 class="link">
         <a :href="getSessionVotesLink(session)" class="funblue-light-hover">
           <span class="glyphicon glyphicon-comment"></span>
           <span v-t="'card.votes-title'"></span>
         </a>
-      </div>
+      </h3>
       <div class="votes-list">
         <scroll-shadow ref="shadow">
           <div
@@ -181,6 +181,8 @@ hr,
 .link {
   margin-top: 10px;
   margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 500;
   text-transform: uppercase;
 
   .link-color {

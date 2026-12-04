@@ -19,6 +19,7 @@ router.get(
       }),
       activeMenu: 'sessions',
       pageTitle: i18n('titles.session-list'),
+      menuTitle: i18n('menu.sessions'),
     });
   }),
 );
