@@ -156,6 +156,9 @@ export default {
         .attr('fill', '#000')
         .attr('x', (d, i, a) => {
           let x = outerArc.centroid(d)[0];
+          if (!a[i] || typeof a[i].getComputedTextLength !== 'function') {
+            return 0; // no idea how or why, but sometimes this gets sent to sentry
+          }
           const w = a[i].getComputedTextLength();
           if (x + w / 2 > width / 2) {
             x = width / 2 - w / 2;
