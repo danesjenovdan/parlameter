@@ -38,6 +38,19 @@
             </br></br>
         {% endif %}
 
+        {% if new_summaries %}
+        There are new summaries:
+        {% for summary in new_summaries %}
+            <p>
+                {% if not summary.has_all_parsable_links %}
+                    <strong>Warning:</strong> Not all links are parsable. Check if summary content is correct.
+                {% endif %}
+                <a href="{{ base_url }}{% url 'admin:parladata_summary_change' summary.id %}">{{ summary }}</a>
+            </p>
+        {% endfor %}
+        </br></br>
+        {% endif %}
+
         {% if new_voters %}
         There are voters without memberships:
         {% for voter in new_voters %}
