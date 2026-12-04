@@ -2,16 +2,15 @@
   <card-wrapper ref="card" :header-config="headerConfig" max-height>
     <div class="filters">
       <div class="filter-row analysis-filters">
-        <div class="filter buttons-filter">
-          <striped-button
-            v-for="analysis in analyses"
-            :key="analysis.id"
-            color="for"
-            :selected="currentAnalysis === analysis.id"
-            :small-text="analysis.label"
-            :is-uppercase="false"
-            @click="currentAnalysis = analysis.id"
-          />
+        <div class="filter toggle-filter">
+          <fieldset class="filter-fieldset">
+            <legend class="filter-label">{{ $t('select-analysis') }}</legend>
+            <Toggle
+              name="analyses"
+              v-model="currentAnalysis"
+              :options="analysisOptions"
+            />
+          </fieldset>
         </div>
       </div>
       <div class="filter-row member-filters">
@@ -55,7 +54,7 @@
             @update:model-value="searchPeopleImmediate"
           />
         </div>
-        <div v-if="showGendersFilter" class="genders filter">
+        <div v-if="showGendersFilter" class="filter genders">
           <fieldset class="filter-fieldset">
             <legend class="filter-label">{{ $t('gender') }}</legend>
             <striped-radio
@@ -111,6 +110,7 @@ import StripedButton from '@/_components/StripedButton.vue';
 import StripedRadio from '@/_components/StripedRadio.vue';
 import SortableTable from '@/_components/SortableTable.vue';
 import Pagination from '@/_components/Pagination.vue';
+import Toggle from '@/_components/Toggle.vue';
 
 const analysesIDs = [
   {
@@ -147,6 +147,7 @@ export default {
     StripedRadio,
     SortableTable,
     Pagination,
+    Toggle,
   },
   mixins: [common, links, memberListContextUrl, cancelableRequest],
   cardInfo: {
@@ -232,6 +233,15 @@ export default {
           ? this.$t(`analysis-texts.${a.id}.explanation`)
           : '',
       }));
+    const analysisOptions = analyses
+      .map((a) => ({
+        id: a.id,
+        label: a.label,
+      }))
+      .reduce((acc, curr) => {
+        acc[curr.id] = curr.label;
+        return acc;
+      }, {});
 
     const initialGroups = (cardState?.groups || '').split(',');
     const groups = (cardData?.data?.results?.groups || []).map((g) => {
@@ -271,6 +281,7 @@ export default {
 
     return {
       analyses,
+      analysisOptions,
       analysesMaxValues: cardData?.data?.results?.maximum_scores || {},
       currentAnalysis,
       textFilter: initialTextFilter,
@@ -609,23 +620,15 @@ export default {
     padding-bottom: 12px;
   }
 
-  .analysis-filters {
-    .buttons-filter {
-      display: flex;
-      gap: 3px;
-      width: 100%;
+  .filter-fieldset {
+    display: flex;
+  }
 
-      :deep(.striped-button) {
-        flex: 1;
-        height: auto;
-        min-height: 48px;
-
-        .small-text {
-          padding-block: 6px;
-          line-height: 1.2;
-        }
-      }
-    }
+  .filter-label {
+    display: block;
+    margin-bottom: 0;
+    border: none;
+    font-size: inherit;
   }
 
   .member-filters {
@@ -638,17 +641,6 @@ export default {
       display: block;
       margin-left: 0;
       max-width: 214px;
-    }
-
-    .filter-fieldset {
-      display: flex;
-    }
-
-    .filter-label {
-      display: block;
-      margin-bottom: 0;
-      border: none;
-      font-size: inherit;
     }
 
     .search-field {
