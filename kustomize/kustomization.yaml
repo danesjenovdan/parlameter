@@ -28,16 +28,16 @@ resources:
 images:
   - name: parladata-trbovlje
     newName: rg.fr-par.scw.cloud/djnd/parladata-trbovlje
-    newTag: '1349c6c13aa79e63cd2124c6cf3aab16f3a17e05'
+    newTag: '0d5993abcbdeb9e7dc9028756411a2127af9abcf'
   - name: parlasolr-trbovlje
     newName: rg.fr-par.scw.cloud/djnd/parlasolr-trbovlje
-    newTag: '1349c6c13aa79e63cd2124c6cf3aab16f3a17e05'
+    newTag: '0d5993abcbdeb9e7dc9028756411a2127af9abcf'
   - name: parlacards-trbovlje
     newName: rg.fr-par.scw.cloud/djnd/parlacards-trbovlje
-    newTag: '1349c6c13aa79e63cd2124c6cf3aab16f3a17e05'
+    newTag: '0d5993abcbdeb9e7dc9028756411a2127af9abcf'
   - name: parlasite-trbovlje
     newName: rg.fr-par.scw.cloud/djnd/parlasite-trbovlje
-    newTag: '1349c6c13aa79e63cd2124c6cf3aab16f3a17e05'
+    newTag: '0d5993abcbdeb9e7dc9028756411a2127af9abcf'
   - name: parlassets-trbovlje
     newName: rg.fr-par.scw.cloud/djnd/parlassets-trbovlje
-    newTag: '1349c6c13aa79e63cd2124c6cf3aab16f3a17e05'
+    newTag: '0d5993abcbdeb9e7dc9028756411a2127af9abcf'
