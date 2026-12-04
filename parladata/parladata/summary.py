@@ -69,8 +69,14 @@ def make_summary(links_queryset) -> str | None:
     if not all_data:
         raise ValueError("No valid PDF data found for the provided links.")
     chat_model = _get_chat_model()
+
+    with open(
+        "/app/parladata/data/parlameter_povzetek_prompt.md", "r", encoding="utf-8"
+    ) as f:
+        summary_prompt = f.read()
+
     response = chat_model.invoke(
-        SUMMARY_PROMPT.format(text="\n\nNew Document\n\n".join(all_data))
+        summary_prompt.format(LEGISLATION_TEXT="\n\nNew Document\n\n".join(all_data))
     )
     return response
 
@@ -82,14 +88,15 @@ def create_summary(links_queryset) -> Summary | None:
     law = links_queryset.first().legislation if links_queryset.exists() else None
     try:
         response = make_summary(links_queryset)
-    except ValueError:
+    except ValueError as e:
+        print(f"Error while creating summary: {e}")
         summary = Summary.objects.create(
             text="",
             ai_model=SUMMARY_MODEL_PROVIDER,
             ai_model_version=None,
             prompt=None,
             law=law,
-            error=Summary.ERROR.PARSING_FAILED,
+            error=Summary.Error.PARSING_FAILED,
         )
         summary.links.set(links_queryset)
         return summary
@@ -149,4 +156,4 @@ def seed_summaries(document_tag="proposal"):
 
 def seed():
     seed_summaries(document_tag="proposal")
-    seed_summaries(document_tag="enacted")
+    # seed_summaries(document_tag="enacted")
