@@ -14,13 +14,13 @@
       <div class="session-extra-info">
         <% joinSessionNamesAndOrgs(session).forEach(function(item) { %>
           <% if (item.name) { %>
-            <h2 class="session-extra-name"><%- item.name %></h2>
+            <div class="session-extra-name"><%- item.name %></div>
           <% } %>
           <% if (item.orgName) { %>
-            <h2><%- item.orgName %></h2>
+            <div><%- item.orgName %></div>
           <% } %>
         <% }); %>
-        <h3><%- slovenianDate(session.start_time) %></h3>
+        <div class="extra"><%- slovenianDate(session.start_time) %></div>
       </div>
 
       <div class="group-container-menu">

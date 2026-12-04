@@ -8,6 +8,7 @@
 %>
 
 <div class="row about-wrapper">
+  <h1 class="sr-only"><%= i18n('landing.home-link-label') %></h1>
   <div class="<%- showInfoCard || showSeats ? 'col-md-6' : 'col-md-10 col-md-offset-1' %>" id="about">
     <div class="lead-text-container <%- showInfoCard ? '' : 'text-center' %>">
       <a href="<%- sm.landing.about %>" target="_blank">

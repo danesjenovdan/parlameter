@@ -4,7 +4,7 @@
     filter: grayscale(100%);
   }
 </style>
-<% } %> 
+<% } %>
 <div class="member-container">
   <div class="row header text-center">
     <div class="col-lg-12">
@@ -14,13 +14,13 @@
 
       <div class="member-extra-info">
       <% if (mp.group) { %>
-        <h2><a href="/<%- sm.party.base %>/<%- mp.group.slug || '' %>"><%= mp.group.name ? mp.group.name : mp.group.acronym ? mp.group.acronym : '' %></a></h2>
+        <div><a href="/<%- sm.party.base %>/<%- mp.group.slug || '' %>"><%= mp.group.name ? mp.group.name : mp.group.acronym ? mp.group.acronym : '' %></a></div>
       <% } else if (isLeader) { %>
-        <h2><span><%- i18n('titles.leader') %></span></h2>
+        <div><span><%- i18n('titles.leader') %></span></div>
       <% } else { %>
-        <h2><span><%- i18n('general.unaffiliated') %></span></h2>
+        <div><span><%- i18n('general.unaffiliated') %></span></div>
       <% } %>
-        <h3><%- mp.group && mp.group.is_in_coalition ? i18n('general.coalition') : '&nbsp;' %></h3>
+        <div class="extra"><%- mp.group && !mp.group.is_in_coalition ? i18n('general.coalition') : '&nbsp;' %></div>
       </div>
 
       <% if (typeof activeTab !== 'undefined') { %>
