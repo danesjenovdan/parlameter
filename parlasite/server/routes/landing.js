@@ -36,6 +36,7 @@ router.get(
       ogImageUrl: getOgImageUrl('generic', { title: i18n('menu.mps') }),
       activeMenu: 'mps',
       pageTitle: i18n('menu.mps'),
+      menuTitle: i18n('menu.mps'),
     });
   }),
 );
@@ -47,6 +48,7 @@ router.get(
       ogImageUrl: getOgImageUrl('generic', { title: i18n('menu.pgs') }),
       activeMenu: 'pgs',
       pageTitle: i18n('menu.pgs'),
+      menuTitle: i18n('menu.pgs'),
     });
   }),
 );

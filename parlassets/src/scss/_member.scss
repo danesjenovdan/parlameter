@@ -18,6 +18,14 @@
 
     .member-extra-info {
       margin-bottom: 30px;
+      font-size: 18px;
+      font-weight: 300;
+
+      .extra {
+        font-family: 'Roboto Slab', serif;
+        font-size: 14px;
+        font-weight: 300;
+      }
 
       a {
         color: colors.$link;

@@ -36,6 +36,7 @@ router.get(
       ogImageUrl: getOgImageUrl('generic', { title: i18n('menu.legislation') }),
       activeMenu: 'legislation',
       pageTitle: i18n('menu.legislation'),
+      menuTitle: i18n('menu.legislation'),
     });
   }),
 );
