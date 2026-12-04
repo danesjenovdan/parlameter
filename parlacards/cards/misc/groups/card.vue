@@ -1,16 +1,15 @@
 <template>
   <card-wrapper :header-config="headerConfig" max-height>
     <div class="filters">
-      <div class="filter buttons-filter">
-        <striped-button
-          v-for="analysis in analyses"
-          :key="analysis.id"
-          color="for"
-          :selected="currentAnalysis === analysis.id"
-          :small-text="analysis.label"
-          :is-uppercase="false"
-          @click="currentAnalysis = analysis.id"
-        />
+      <div class="filter toggle-filter">
+        <fieldset class="filter-fieldset">
+          <legend class="filter-label">{{ $t('select-analysis') }}</legend>
+          <Toggle
+            name="analyses"
+            v-model="currentAnalysis"
+            :options="analysisOptions"
+          />
+        </fieldset>
       </div>
     </div>
     <empty-state v-if="!processedPartyData?.length" />
@@ -50,6 +49,7 @@ import { partyListContextUrl } from '@/_mixins/contextUrls.js';
 import { defaultOgImage } from '@/_mixins/ogImages.js';
 import StripedButton from '@/_components/StripedButton.vue';
 import EmptyState from '@/_components/EmptyState.vue';
+import Toggle from '@/_components/Toggle.vue';
 
 const analysesIDs = [
   {
@@ -93,6 +93,7 @@ export default {
   components: {
     StripedButton,
     EmptyState,
+    Toggle,
   },
   mixins: [common, links, partyListContextUrl],
   cardInfo: {
@@ -131,11 +132,21 @@ export default {
           ? this.$t(`analysis-texts--party.${a.id}.explanation`)
           : '',
       }));
+    const analysisOptions = analyses
+      .map((a) => ({
+        id: a.id,
+        label: a.label,
+      }))
+      .reduce((acc, curr) => {
+        acc[curr.id] = curr.label;
+        return acc;
+      }, {});
 
     return {
       results: cardData?.data?.results || [],
       currentAnalysis,
       analyses,
+      analysisOptions,
     };
   },
   computed: {
@@ -205,21 +216,15 @@ export default {
   padding-bottom: 12px;
   margin-bottom: 7px;
 
-  .buttons-filter {
+  .filter-fieldset {
     display: flex;
-    gap: 3px;
-    width: 100%;
+  }
 
-    :deep(.striped-button) {
-      flex: 1;
-      height: auto;
-      min-height: 48px;
-
-      .small-text {
-        padding-block: 6px;
-        line-height: 1.2;
-      }
-    }
+  .filter-label {
+    display: block;
+    margin-bottom: 0;
+    border: none;
+    font-size: inherit;
   }
 }
 
