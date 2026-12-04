@@ -1,12 +1,22 @@
 <template>
   <div class="toggle">
-    <div
+    <label
       v-for="(optionLabel, optionValue) in options"
       :key="optionValue"
-      :class="['option', { 'is-selected': optionValue === modelValue }]"
-      @click="handleClick(optionValue)"
+      :class="[
+        'option',
+        { 'is-large': large, 'is-selected': optionValue === modelValue },
+      ]"
     >
-      <div>
+      <input
+        type="radio"
+        :name="uniqueName"
+        :value="optionValue"
+        :checked="modelValue === optionValue"
+        @change="handleClick(optionValue)"
+        class="radio-input sr-only"
+      />
+      <div class="option-content">
         <i class="glyphicon glyphicon-ok"></i>
         <span>{{ optionLabel }}</span>
       </div>
@@ -14,7 +24,7 @@
         <i class="glyphicon glyphicon-ok"></i>
         <span>{{ optionLabel }}</span>
       </div>
-    </div>
+    </label>
   </div>
 </template>
 
@@ -22,6 +32,10 @@
 export default {
   name: 'Toggle',
   props: {
+    name: {
+      type: String,
+      required: true,
+    },
     options: {
       type: Object,
       default: () => ({}),
@@ -30,8 +44,17 @@ export default {
       type: [String, Number, Boolean],
       default: '',
     },
+    large: {
+      type: Boolean,
+      default: false,
+    },
   },
   emits: ['update:modelValue'],
+  computed: {
+    uniqueName() {
+      return `${this.name}__${this.$root.$options.contextData.mountId}`;
+    },
+  },
   methods: {
     handleClick(newValue) {
       this.$emit('update:modelValue', newValue);
@@ -48,22 +71,21 @@ export default {
 
   position: relative;
   display: flex;
-  height: $height;
-  font-size: 14px;
 
   .option {
-    flex: 1;
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    padding: 0 9px;
+    min-height: $height;
+    margin-bottom: 0;
+    padding-block: 6px;
+    padding-inline: 12px;
     background: colors.$white;
     border: 1px solid colors.$font-default;
+    font-size: 12px;
     color: colors.$font-default;
-    text-align: center;
-    white-space: nowrap;
+
     cursor: pointer;
     z-index: 1;
 
@@ -71,29 +93,47 @@ export default {
       margin-right: -1px;
     }
 
-    .glyphicon {
-      display: none;
-      margin-right: 6px;
-      color: colors.$dropdown-arrow;
+    &.is-large {
+      align-items: center;
+      font-size: 14px;
+      text-align: center;
+      white-space: nowrap;
     }
 
     &.is-selected {
       background-color: rgba(colors.$dropdown-arrow, 0.2);
       border-color: colors.$dropdown-arrow;
-      font-weight: 500;
-      cursor: default;
       z-index: 2;
+    }
+
+    &:has(.radio-input:focus-visible) {
+      border-radius: 2px;
+      outline: 2px solid colors.$link;
+      outline-offset: 2px;
+    }
+
+    .option-content,
+    .width-spacer {
+      display: flex;
 
       .glyphicon {
-        display: inline;
+        flex-shrink: 0;
+        align-self: center;
+        display: none;
+        margin-right: 6px;
+        margin-bottom: 2px;
+        color: colors.$dropdown-arrow;
       }
     }
 
     .width-spacer {
-      background: red;
-      font-weight: 500;
       height: 0;
       visibility: hidden;
+    }
+
+    &.is-selected .option-content,
+    .width-spacer {
+      font-weight: 500;
 
       .glyphicon {
         display: inline;
