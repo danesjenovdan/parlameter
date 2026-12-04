@@ -10,7 +10,7 @@
       :value="value"
       :checked="modelValue === value"
       @change="onUpdate"
-      class="radio-input"
+      class="radio-input sr-only"
     />
     <div class="stripe"></div>
     <div
@@ -116,12 +116,10 @@ export default {
   padding-inline: 8px;
   line-height: 1;
 
-  .radio-input {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-    cursor: inherit;
+  &:has(.radio-input:focus-visible) {
+    border-radius: 2px;
+    outline: 2px solid colors.$link;
+    outline-offset: 2px;
   }
 
   &.is-selected,
@@ -191,7 +189,7 @@ export default {
         );
       }
 
-      &.is-hovered:not(.is-disabled) {
+      &.is-hovered:not(.is-disabled):not(.is-selected) {
         $hover-color: color.mix($color, colors.$white, 20%);
         background-color: $hover-color;
         color: functions.choose-contrast-color(
