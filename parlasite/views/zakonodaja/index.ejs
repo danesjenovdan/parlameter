@@ -1,5 +1,7 @@
 <%- await include('../_partials/header.ejs') %>
 
+<h1 class="sr-only"><%= menuTitle %></h1>
+
 <%- fetchCard('/misc/legislation/', mandateId, { showEpaColumn: 'true', filterByStatus: 'true', filterByClassification: 'true', "showExportButton": true }) %>
 
 <%- await include('../_partials/footer.ejs') %>

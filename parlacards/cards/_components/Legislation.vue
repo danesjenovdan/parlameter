@@ -1,18 +1,5 @@
 <template>
   <card-wrapper ref="card" :header-config="headerConfig" max-height>
-    <template #generator>
-      <div v-if="organizationTabs?.length" class="party-list-generator">
-        <div class="row buttons-row">
-          <div class="col-md-12">
-            <blue-button-list
-              v-model="currentOrganizationTab"
-              :items="organizationTabs"
-              @update:model-value="searchLegislationImmediate"
-            />
-          </div>
-        </div>
-      </div>
-    </template>
     <div class="legislation-list-container">
       <div class="filters">
         <div class="filter text-filter">
@@ -20,6 +7,16 @@
           <search-field
             v-model="textFilter"
             @update:model-value="searchLegislation"
+          />
+        </div>
+        <div v-if="organizations.length" class="filter dropdown-filter">
+          <label class="filter-label">{{ $t('organization') }}</label>
+          <PSearchDropdown
+            v-model="organizations"
+            single
+            hide-clear
+            class="dropdown-filter"
+            @update:model-value="searchLegislationImmediate"
           />
         </div>
         <div
@@ -84,11 +81,11 @@ import {
   legislationListContextUrl,
   sessionLegislationContextUrl,
 } from '@/_mixins/contextUrls.js';
-import BlueButtonList from '@/_components/BlueButtonList.vue';
 import SearchField from '@/_components/SearchField.vue';
 import StripedButton from '@/_components/StripedButton.vue';
 import SortableTable from '@/_components/SortableTable.vue';
 import Pagination from '@/_components/Pagination.vue';
+import PSearchDropdown from '@/_components/SearchDropdown.vue';
 import dateFormatter from '@/_helpers/dateFormatter.js';
 import { LEGISLATION_PER_PAGE } from '@/_helpers/constants.js';
 import legislationStatus from '@/_helpers/legislationStatus.js';
@@ -96,11 +93,11 @@ import legislationStatus from '@/_helpers/legislationStatus.js';
 export default {
   name: 'Legislation',
   components: {
-    BlueButtonList,
     SearchField,
     StripedButton,
     SortableTable,
     Pagination,
+    PSearchDropdown,
   },
   mixins: [common, links, cancelableRequest],
   props: {
@@ -177,15 +174,17 @@ export default {
         return { id, name };
       });
 
-    let organizationTabs = [];
+    let organizations = [];
     if (orgs.length) {
-      organizationTabs = orgs.map((org) => ({
+      organizations = orgs.map((org) => ({
         id: org.id,
         label: org.name,
+        selected: false,
       }));
-      organizationTabs.unshift({
+      organizations.unshift({
         id: 'all',
         label: this.$t('everybody'),
+        selected: true,
       });
     }
 
@@ -201,8 +200,7 @@ export default {
       textFilter: cardState?.text || '',
       showEpaColumn:
         cardState?.showEpaColumn && cardState?.showEpaColumn !== 'false',
-      organizationTabs,
-      currentOrganizationTab: organizationTabs?.[0]?.id || null,
+      organizations,
 
       // pagination
       pages,
@@ -233,11 +231,8 @@ export default {
       url.searchParams.set('legislation:page', this.page);
       url.searchParams.set('text', this.textFilter);
 
-      if (
-        this.currentOrganizationTab &&
-        this.currentOrganizationTab !== 'all'
-      ) {
-        url.searchParams.set('organization', this.currentOrganizationTab);
+      if (this.currentOrganization && this.currentOrganization.id !== 'all') {
+        url.searchParams.set('organization', this.currentOrganization.id);
       }
 
       if (
@@ -296,6 +291,9 @@ export default {
           additionalClass: 'status-col',
         },
       ].filter(Boolean);
+    },
+    currentOrganization() {
+      return this.organizations.find((org) => org.selected);
     },
     currentPageLegislation() {
       return this.legislationPerPage[this.page - 1] || [];
@@ -437,6 +435,7 @@ export default {
 
     @include breakpoints.respond-to(mobile) {
       flex-wrap: wrap;
+      gap: 10px;
     }
 
     .filter {
@@ -454,17 +453,25 @@ export default {
     }
 
     .filter-label {
-      overflow: hidden;
+      display: block;
+      margin-bottom: 0;
       height: 20px;
+      overflow: hidden;
     }
 
     .text-filter {
-      flex-basis: 100%;
+      flex: 1.5;
+      // flex-basis: 33%;
 
-      @include breakpoints.respond-to(desktop) {
-        flex-basis: 50%;
-        flex-grow: 0;
-      }
+      // @include breakpoints.respond-to(desktop) {
+      //   flex-basis: 33%;
+      //   flex-grow: 0;
+      // }
+    }
+
+    .dropdown-filter {
+      flex: 1;
+      // flex-basis: 15%;
     }
 
     .buttons-filter {

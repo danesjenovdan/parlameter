@@ -1,5 +1,7 @@
 <%- await include('../_partials/header.ejs') %>
 
+<h1 class="sr-only"><%= menuTitle %></h1>
+
 <%- fetchCard('/misc/members/', rootOrgId, { generator: true, hiddenAnalyses: "working_bodies", showWorkingBodiesFilter: "false", showDistrictsFilter: "true", "showExportButton": true }) %>
 
 <%- await include('../_partials/footer.ejs') %>

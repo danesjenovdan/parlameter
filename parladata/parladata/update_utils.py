@@ -20,6 +20,7 @@ from parladata.models.person import Person
 from parladata.models.public_question import PublicPersonQuestion
 from parladata.models.session import Session
 from parladata.models.speech import Speech
+from parladata.models.summary import Summary
 from parladata.models.vote import Vote
 
 """
@@ -123,6 +124,8 @@ def notify_editors_for_new_data():
         needs_editing=True, created_at__gte=previous_parse
     ).distinct("id")
 
+    new_summaries = Summary.objects.filter(created_at__gte=previous_parse)
+
     assert bool(editor_permission_group), "There's no editor permission group"
 
     if (
@@ -131,6 +134,7 @@ def notify_editors_for_new_data():
         or new_people
         or fresh_speeches
         or new_legislation_considered
+        or new_summaries
     ):
         for editor in editor_permission_group.user_set.all():
             send_email(
@@ -146,6 +150,7 @@ def notify_editors_for_new_data():
                     "new_tfidf_sessions": new_tfidf_sessions,
                     "new_voters": new_voters,
                     "new_people": new_people,
+                    "new_summaries": new_summaries,
                     "new_votes_need_editing": new_votes_need_editing,
                     "new_legislation_considered": new_legislation_considered,
                     "updated_memberships": updated_memberships,

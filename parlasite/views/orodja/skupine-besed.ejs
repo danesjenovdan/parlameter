@@ -1,8 +1,10 @@
 <%- await include('../_partials/header.ejs') %>
 
+<h1 class="sr-only"><%= menuTitle %></h1>
+
 <div class="row">
   <div class="col-md-12">
-    <%- fetchCard('/tools/word-groups/', { state: { generator: true }}) %>
+    <%- fetchCard('/tools/word-groups/', rootOrgId) %>
   </div>
 </div>
 

@@ -1,14 +1,17 @@
 <template>
   <card-wrapper :header-config="headerConfig" max-height>
-    <template #generator>
-      <div class="party-list-generator">
-        <div class="row buttons-row">
-          <div class="col-md-12">
-            <blue-button-list v-model="currentAnalysis" :items="analyses" />
-          </div>
-        </div>
+    <div class="filters">
+      <div class="filter toggle-filter">
+        <fieldset class="filter-fieldset">
+          <legend class="filter-label">{{ $t('select-analysis') }}</legend>
+          <Toggle
+            name="analyses"
+            v-model="currentAnalysis"
+            :options="analysisOptions"
+          />
+        </fieldset>
       </div>
-    </template>
+    </div>
     <empty-state v-if="!processedPartyData?.length" />
     <ul v-else class="party-list">
       <li
@@ -44,8 +47,9 @@ import numberFormatter from '@/_helpers/numberFormatter.js';
 import { defaultHeaderConfig } from '@/_mixins/altHeaders.js';
 import { partyListContextUrl } from '@/_mixins/contextUrls.js';
 import { defaultOgImage } from '@/_mixins/ogImages.js';
-import BlueButtonList from '@/_components/BlueButtonList.vue';
+import StripedButton from '@/_components/StripedButton.vue';
 import EmptyState from '@/_components/EmptyState.vue';
+import Toggle from '@/_components/Toggle.vue';
 
 const analysesIDs = [
   {
@@ -87,8 +91,9 @@ const analysesIDs = [
 export default {
   name: 'CardMiscGroups',
   components: {
-    BlueButtonList,
+    StripedButton,
     EmptyState,
+    Toggle,
   },
   mixins: [common, links, partyListContextUrl],
   cardInfo: {
@@ -127,11 +132,21 @@ export default {
           ? this.$t(`analysis-texts--party.${a.id}.explanation`)
           : '',
       }));
+    const analysisOptions = analyses
+      .map((a) => ({
+        id: a.id,
+        label: a.label,
+      }))
+      .reduce((acc, curr) => {
+        acc[curr.id] = curr.label;
+        return acc;
+      }, {});
 
     return {
       results: cardData?.data?.results || [],
       currentAnalysis,
       analyses,
+      analysisOptions,
     };
   },
   computed: {
@@ -196,8 +211,21 @@ export default {
   min-height: 265px;
 }
 
-.buttons-row {
-  margin-top: 14px;
+.filters {
+  display: flex;
+  padding-bottom: 12px;
+  margin-bottom: 7px;
+
+  .filter-fieldset {
+    display: flex;
+  }
+
+  .filter-label {
+    display: block;
+    margin-bottom: 0;
+    border: none;
+    font-size: inherit;
+  }
 }
 
 .party-list .labeled-chart {

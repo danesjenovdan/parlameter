@@ -42,7 +42,12 @@
         <div class="right-filters">
           <div class="filter toggle-filter">
             <div class="filter-label">{{ $t('sort-by') }}</div>
-            <Toggle v-model="selectedSort" :options="sortOptions" />
+            <Toggle
+              name="sort-toggle"
+              v-model="selectedSort"
+              :options="sortOptions"
+              large
+            />
           </div>
         </div>
       </div>
