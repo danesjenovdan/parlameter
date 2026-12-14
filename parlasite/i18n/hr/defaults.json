@@ -72,6 +72,7 @@
     "donation_monthly": "Mjesečno",
     "newsletter_title": "Te zanima, kaj delamo? Naroči se na Občasnik!",
     "newsletter_email_label": "Vpiši svoj e-naslov",
+    "newsletter_disclaimer": "S klikom na »Naroči se« soglašate, da <a href=\"https://danesjenovdan.si/\" target=\"_blank\">Danes je nov dan</a> vaš e-naslov uporablja za pošiljanje novičnika. Od prejemanja se lahko kadarkoli odjavite s klikom na povezavo za odjavo v prejetem sporočilu. Več informacij najdete v <a href=\"https://danesjenovdan.si/politika-zasebnosti-in-varstva-osebnih-podatkov/\" target=\"_blank\">Politiki zasebnosti</a>.",
     "newsletter_subscribe": "Naroči se"
   },
   "search_popup": {

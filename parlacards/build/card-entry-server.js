@@ -2,7 +2,7 @@ import { createSSRApp, ssrUtils } from 'vue';
 import { createI18n } from 'vue-i18n/dist/vue-i18n.node.mjs';
 import { renderToString } from '@vue/server-renderer';
 import { merge } from 'lodash-es';
-// eslint-disable-next-line import/no-unresolved
+// eslint-disable-next-line import-x/no-unresolved
 import Card from '@/{cardName}/card.vue';
 
 export default async (contextData, i18nData) => {
