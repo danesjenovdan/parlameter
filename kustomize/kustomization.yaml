@@ -26,16 +26,16 @@ resources:
 images:
   - name: parladata-ajdovscina
     newName: rg.fr-par.scw.cloud/djnd/parladata-ajdovscina
-    newTag: '55cc5abc703f459adad6dedc3a3234f883ec4afd'
+    newTag: 'ba3c4c97a11cc26dc8a656307adc125d635f35d9'
   - name: parlasolr-ajdovscina
     newName: rg.fr-par.scw.cloud/djnd/parlasolr-ajdovscina
-    newTag: '55cc5abc703f459adad6dedc3a3234f883ec4afd'
+    newTag: 'ba3c4c97a11cc26dc8a656307adc125d635f35d9'
   - name: parlacards-ajdovscina
     newName: rg.fr-par.scw.cloud/djnd/parlacards-ajdovscina
-    newTag: '55cc5abc703f459adad6dedc3a3234f883ec4afd'
+    newTag: 'ba3c4c97a11cc26dc8a656307adc125d635f35d9'
   - name: parlasite-ajdovscina
     newName: rg.fr-par.scw.cloud/djnd/parlasite-ajdovscina
-    newTag: '55cc5abc703f459adad6dedc3a3234f883ec4afd'
+    newTag: 'ba3c4c97a11cc26dc8a656307adc125d635f35d9'
   - name: parlassets-ajdovscina
     newName: rg.fr-par.scw.cloud/djnd/parlassets-ajdovscina
-    newTag: '55cc5abc703f459adad6dedc3a3234f883ec4afd'
+    newTag: 'ba3c4c97a11cc26dc8a656307adc125d635f35d9'
