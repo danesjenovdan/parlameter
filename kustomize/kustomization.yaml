@@ -25,16 +25,16 @@ resources:
 images:
   - name: parladata-ukrajina
     newName: rg.fr-par.scw.cloud/djnd/parladata-ukrajina
-    newTag: 'b88ee286643d36d3d0d15e0e2d934f0f8b058b88'
+    newTag: '498f4a0c92c8e64b5b837b7aef04e78886a3dedb'
   - name: parlasolr-ukrajina
     newName: rg.fr-par.scw.cloud/djnd/parlasolr-ukrajina
-    newTag: 'b88ee286643d36d3d0d15e0e2d934f0f8b058b88'
+    newTag: '498f4a0c92c8e64b5b837b7aef04e78886a3dedb'
   - name: parlacards-ukrajina
     newName: rg.fr-par.scw.cloud/djnd/parlacards-ukrajina
-    newTag: 'b88ee286643d36d3d0d15e0e2d934f0f8b058b88'
+    newTag: '498f4a0c92c8e64b5b837b7aef04e78886a3dedb'
   - name: parlasite-ukrajina
     newName: rg.fr-par.scw.cloud/djnd/parlasite-ukrajina
-    newTag: 'b88ee286643d36d3d0d15e0e2d934f0f8b058b88'
+    newTag: '498f4a0c92c8e64b5b837b7aef04e78886a3dedb'
   - name: parlassets-ukrajina
     newName: rg.fr-par.scw.cloud/djnd/parlassets-ukrajina
-    newTag: 'b88ee286643d36d3d0d15e0e2d934f0f8b058b88'
+    newTag: '498f4a0c92c8e64b5b837b7aef04e78886a3dedb'
