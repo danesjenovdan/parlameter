@@ -11,26 +11,24 @@ async function main() {
     sourceMap: true,
   });
 
-  const postcssResult = await postcss([
-    autoprefixer({}),
-    cssnano({
-      preset: "default",
-    }),
-  ]).process(sassResult.css, {
-    from: "src/scss/style.css",
-    to: "public/scss/style.css",
-    map: {
-      prev: sassResult.sourceMap,
-      annotation: true,
+  const postcssResult = await postcss([autoprefixer({}), cssnano({})]).process(
+    sassResult.css,
+    {
+      from: "src/scss/style.css",
+      to: "public/scss/style.css",
+      map: {
+        prev: sassResult.sourceMap,
+        annotation: true,
+      },
     },
-  });
+  );
 
   fs.mkdirSync("public/scss", { recursive: true });
   fs.writeFileSync("public/scss/style.css", postcssResult.css, "utf-8");
   fs.writeFileSync(
     "public/scss/style.css.map",
     postcssResult.map.toString(),
-    "utf-8"
+    "utf-8",
   );
 }
 
