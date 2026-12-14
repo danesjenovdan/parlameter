@@ -18,31 +18,46 @@ email: Email
 input-email: Unesite svoju e-mail adresu
 email-address: email
 notification-steps:
-- textfirst: >-
-    Odaberite riječ ili frazu koju želite pratiti. Nedugo nakon što neko upotrijebi odabrani izraz u govoru ili glasanju u Parlamentarnoj skupštini Bosne i Hercegovine ili se izraz pojavi tokom zakonodavnog postupka, obavijestit ćemo vas e-mailom.
-- textfirst: >-
-    Odaberite metodu podudaranja okidača. Uz tačno podudaranje, obavijesti o riječima
-    ili izrazima slat će se samo u obliku u kojem su napisani. Uz široko podudaranje,
-    uzimat će se u obzir i neke varijacije odabranih riječi ili izraza, kao što su
-    deklinacije, konjugacije ili srodni izrazi.
-  firstbullet: 'Točno podudaranje'
-  secondbullet: 'Široko podudaranje'
-- textfirst: Koliko često treba da vas obavještavamo?
-  firstbullet: Najviše jednom dnevno
-  secondbullet: Najviše jednom tjedno
-  thirdbullet: Najviše jednom mjesečno
-- textfirst: Upišite nam e-mail adresu na koju želite da vam šaljemo obavještenja.
-  textsecond: >-
-    Slažem se da mi Danas je novi dan, u ime Zašto ne, šalje obavještenja e-mailom
-    kada se odabrane riječi ili fraze spomenu u Parlamentarnoj skupštini.
-  submit: Prijavi me
-- textfirst: Zabilježeno!
-  textsecond: >-
-    Link za potvrdu registracije i uređivanje ostalih postavki čeka vas u vašem e-mail sandučetu.
-- textfirst: Potvrđeno!
-  textsecond: Na e-mail {email} ćete primati obavještenja za riječ ili izraz "{keyword}".
-- textfirst: Napaka!
-  textsecond: Došlo je do greške prilikom spremanja obavještenja.
+  - textfirst: >-
+      Odaberite riječ ili frazu koju želite pratiti. Nedugo nakon što neko upotrijebi odabrani izraz u govoru ili glasanju u Parlamentarnoj skupštini Bosne i Hercegovine ili se izraz pojavi tokom zakonodavnog postupka, obavijestit ćemo vas e-mailom.
+  - textfirst: >-
+      Odaberite metodu podudaranja okidača. Uz tačno podudaranje, obavijesti o riječima
+      ili izrazima slat će se samo u obliku u kojem su napisani. Uz široko podudaranje,
+      uzimat će se u obzir i neke varijacije odabranih riječi ili izraza, kao što su
+      deklinacije, konjugacije ili srodni izrazi.
+    firstbullet: 'Točno podudaranje'
+    secondbullet: 'Široko podudaranje'
+  - textfirst: Koliko često treba da vas obavještavamo?
+    firstbullet: Najviše jednom dnevno
+    secondbullet: Najviše jednom tjedno
+    thirdbullet: Najviše jednom mjesečno
+  - textfirst: Upišite nam e-mail adresu na koju želite da vam šaljemo obavještenja.
+    textsecond: >-
+      S klikom na »Prijavi me« soglašate, da
+      <a
+        href="https://danesjenovdan.si/"
+        target="_blank"
+        class="funblue-light-hover"
+        >Danes je nov dan</a
+      >
+      vaš e-naslov uporablja za pošiljanje obvestil, ko se izbrane
+      besede ali besedne zveze uporabijo pri delu državnega zbora. Od
+      prejemanja se lahko kadarkoli odjavite s klikom na povezavo za
+      odjavo v prejetem sporočilu. Več informacij najdete v
+      <a
+        href="https://danesjenovdan.si/politika-zasebnosti-in-varstva-osebnih-podatkov/"
+        target="_blank"
+        class="funblue-light-hover"
+        >Politiki zasebnosti</a
+      >.
+    submit: Prijavi me
+  - textfirst: Zabilježeno!
+    textsecond: >-
+      Link za potvrdu registracije i uređivanje ostalih postavki čeka vas u vašem e-mail sandučetu.
+  - textfirst: Potvrđeno!
+    textsecond: Na e-mail {email} ćete primati obavještenja za riječ ili izraz "{keyword}".
+  - textfirst: Napaka!
+    textsecond: Došlo je do greške prilikom spremanja obavještenja.
 add-new-trigger: Dodaj novi okidač
 to-notification-list: Na popis obavijesti
 remove: Odstrani
@@ -499,8 +514,8 @@ accepted: doneseni
 rejected: odbijen
 gov-side: Vlada
 summary: Sažetak
-summary-created-info-ai: Povzetek ustvarjen {date} z modelom {model} iz besedila dokumenta {document}.
-summary-created-info-human: Povzetek ustvarjen {date} ročno iz besedila dokumenta {document}.
+summary-created-info-ai: "Povzetek ustvarjen {date} z modelom {model} iz besedila dokumentov: {documents}."
+summary-created-info-human: "Povzetek ustvarjen {date} ročno iz besedila dokumentov: {documents}."
 all-mps: Svi zastupnici
 whole-term: Cijeli mandat
 last-year: Posljednjih godinu dana

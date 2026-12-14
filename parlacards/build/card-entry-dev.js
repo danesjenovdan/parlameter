@@ -1,18 +1,18 @@
 import { createApp } from 'vue';
 import { createI18n } from 'vue-i18n';
 import { merge } from 'lodash-es';
+/* eslint-disable import-x/no-unresolved */
 import siteMap from '@/../build/sitemap-default.json';
-/* eslint-disable import/no-unresolved */
 import defaultMessages from '@/_i18n/{cardLang}/defaults.yaml';
 import Card from './card.vue';
 import cardData from './data.json';
 import cardState from './state.json';
-/* eslint-enable import/no-unresolved */
+/* eslint-enable import-x/no-unresolved */
 
 (async () => {
   let cardMessages = {};
   try {
-    // eslint-disable-next-line import/no-unresolved
+    // eslint-disable-next-line import-x/no-unresolved
     const module = await import('@/_i18n/{cardLang}/{cardName}.yaml');
     cardMessages = module.default ?? {};
   } catch {

@@ -179,6 +179,8 @@ class Command(BaseCommand):
         mandate = Mandate.get_active_mandate_at(self.start_time)
         organization = mandate.query_root_organizations(self.start_time)[1]
 
+        session_id = f"{session_id}_{mandate.id}"
+
         if Session.objects.filter(gov_id=session_id).exists():
             print(f"skip parsing {session_name}")
             return False
