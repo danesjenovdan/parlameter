@@ -1,13 +1,14 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 import js from '@eslint/js';
 import globals from 'globals';
-import pluginImport from 'eslint-plugin-import';
+import { flatConfigs as importXFlatConfigs } from 'eslint-plugin-import-x';
+import { viteConfigObj } from './build/vite.config.dev.js';
 import pluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import pluginVue from 'eslint-plugin-vue';
 
 export default defineConfig([
   js.configs.recommended,
-  pluginImport.flatConfigs.recommended,
+  importXFlatConfigs.recommended,
   ...pluginVue.configs['flat/recommended'],
   globalIgnores(['dist/']),
   {
@@ -23,8 +24,8 @@ export default defineConfig([
       'no-console': 'warn',
       'no-alert': 'warn',
       'vue/multi-word-component-names': ['off'],
-      'import/extensions': ['error', 'always', { ignorePackages: true }],
-      'import/no-extraneous-dependencies': [
+      'import-x/extensions': ['error', 'always', { ignorePackages: true }],
+      'import-x/no-extraneous-dependencies': [
         'error',
         {
           optionalDependencies: false,
@@ -33,11 +34,11 @@ export default defineConfig([
       ],
     },
     settings: {
-      'import/resolver': {
-        alias: [
-          ['@', './cards'],
-          ['parlassets', './parlassets'],
-        ],
+      'import-x/resolver': {
+        node: {},
+        vite: {
+          viteConfig: viteConfigObj,
+        },
       },
     },
   },
