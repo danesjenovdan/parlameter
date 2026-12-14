@@ -179,8 +179,9 @@ export default {
   .procedure-timeline {
     width: 100%;
     padding: 0 1rem;
+    height: breakpoints.$full-card-height - 40;
     overflow-x: hidden;
-    overflow-y: scroll;
+    overflow-y: auto;
 
     .considerations {
       position: relative;

@@ -72,8 +72,7 @@
                 <a
                   :href="getSessionLink(vote.session)"
                   class="funblue-light-hover"
-                  >{{ formatSessionInfo(vote.session) }}</a
-                >,
+                  >{{ formatSessionInfo(vote.session) }}</a>,
                 {{ formatDate(vote.timestamp) }}
               </strong>
             </div>
