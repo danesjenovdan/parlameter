@@ -24,8 +24,9 @@
         <template v-if="cell && cell.contents">
           <template v-for="(content, j) in cell.contents">
             <template v-if="content.link">
-              <a :key="j" :href="content.link">{{ content.text }}</a
-              >{{ cell.contents.length - j > 1 ? ', ' : '' }}
+              <a :key="j" :href="content.link">{{ content.text }}</a>{{
+                cell.contents.length - j > 1 ? ', ' : ''
+              }}
             </template>
             <template v-else
               >{{ content.text
