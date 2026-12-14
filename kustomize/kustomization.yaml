@@ -24,16 +24,16 @@ resources:
 images:
   - name: parladata-lendava
     newName: rg.fr-par.scw.cloud/djnd/parladata-lendava
-    newTag: 'd8fea412fb38e9bceb4d78c1f98c022e1500ee32'
+    newTag: 'fdebd9e988dc0e3e01e1d5bb668fd19459fc3ba0'
   - name: parlasolr-lendava
     newName: rg.fr-par.scw.cloud/djnd/parlasolr-lendava
-    newTag: 'd8fea412fb38e9bceb4d78c1f98c022e1500ee32'
+    newTag: 'fdebd9e988dc0e3e01e1d5bb668fd19459fc3ba0'
   - name: parlacards-lendava
     newName: rg.fr-par.scw.cloud/djnd/parlacards-lendava
-    newTag: 'd8fea412fb38e9bceb4d78c1f98c022e1500ee32'
+    newTag: 'fdebd9e988dc0e3e01e1d5bb668fd19459fc3ba0'
   - name: parlasite-lendava
     newName: rg.fr-par.scw.cloud/djnd/parlasite-lendava
-    newTag: 'd8fea412fb38e9bceb4d78c1f98c022e1500ee32'
+    newTag: 'fdebd9e988dc0e3e01e1d5bb668fd19459fc3ba0'
   - name: parlassets-lendava
     newName: rg.fr-par.scw.cloud/djnd/parlassets-lendava
-    newTag: 'd8fea412fb38e9bceb4d78c1f98c022e1500ee32'
+    newTag: 'fdebd9e988dc0e3e01e1d5bb668fd19459fc3ba0'
