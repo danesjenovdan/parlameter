@@ -26,16 +26,16 @@ resources:
 images:
   - name: parladata-ljubljana
     newName: rg.fr-par.scw.cloud/djnd/parladata-ljubljana
-    newTag: '720132f4f7cc623e423d722635bf44486bfa17fb'
+    newTag: 'f10e6d3421f1cbb1ab8edf7e4821caaf788e5a14'
   - name: parlasolr-ljubljana
     newName: rg.fr-par.scw.cloud/djnd/parlasolr-ljubljana
-    newTag: '720132f4f7cc623e423d722635bf44486bfa17fb'
+    newTag: 'f10e6d3421f1cbb1ab8edf7e4821caaf788e5a14'
   - name: parlacards-ljubljana
     newName: rg.fr-par.scw.cloud/djnd/parlacards-ljubljana
-    newTag: '720132f4f7cc623e423d722635bf44486bfa17fb'
+    newTag: 'f10e6d3421f1cbb1ab8edf7e4821caaf788e5a14'
   - name: parlasite-ljubljana
     newName: rg.fr-par.scw.cloud/djnd/parlasite-ljubljana
-    newTag: '720132f4f7cc623e423d722635bf44486bfa17fb'
+    newTag: 'f10e6d3421f1cbb1ab8edf7e4821caaf788e5a14'
   - name: parlassets-ljubljana
     newName: rg.fr-par.scw.cloud/djnd/parlassets-ljubljana
-    newTag: '720132f4f7cc623e423d722635bf44486bfa17fb'
+    newTag: 'f10e6d3421f1cbb1ab8edf7e4821caaf788e5a14'
