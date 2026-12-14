@@ -42,9 +42,8 @@ export default {
   display: flex;
   flex-direction: column;
   margin-bottom: 20px;
-  padding: 40px;
+  padding: 10px 16px;
   min-height: breakpoints.$half-card-height;
-  background: colors.$background;
   font-family: 'Roboto Slab', serif;
   --_font-size: 16px;
   font-size: var(--_font-size);
@@ -52,7 +51,7 @@ export default {
   line-height: 1.5;
 
   @include breakpoints.respond-to(mobile) {
-    padding: 20px;
+    padding: 0;
     --_font-size: 14px;
   }
 

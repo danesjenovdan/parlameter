@@ -9,7 +9,7 @@
         />
       </div>
       <template v-else-if="summary?.text">
-        <Excerpt :content="summary.text" is-markdown :show-parent="false" />
+        <Excerpt :content="summary.text" is-markdown />
         <div class="summary-info">
           <i18n-t
             v-if="summary?.ai_model_version"
@@ -20,7 +20,7 @@
               <span class="date">{{ formatDate(summary?.updated_at) }}</span>
             </template>
             <template #model>
-              <code>{{ summary?.ai_model_version }}</code>
+              <span class="model">{{ summary?.ai_model_version }}</span>
             </template>
             <template #documents>
               <template v-for="(link, index) in summary.links">
@@ -127,11 +127,18 @@ export default {
 
   .summary-info {
     margin-bottom: 20px;
+    padding: 10px 14px;
+    background: colors.$background;
     font-size: 12px;
     font-weight: 400;
 
     .date {
       font-weight: 600;
+    }
+
+    .model {
+      font-family: 'Roboto Slab', serif;
+      font-weight: 500;
     }
   }
 }
