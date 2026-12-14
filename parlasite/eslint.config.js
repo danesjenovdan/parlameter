@@ -1,12 +1,12 @@
 const { defineConfig } = require('eslint/config');
 const js = require('@eslint/js');
 const globals = require('globals');
-const pluginImport = require('eslint-plugin-import');
+const pluginImportX = require('eslint-plugin-import-x');
 const pluginPrettierRecommended = require('eslint-plugin-prettier/recommended');
 
 module.exports = defineConfig([
   js.configs.recommended,
-  pluginImport.flatConfigs.recommended,
+  pluginImportX.flatConfigs.recommended,
   {
     languageOptions: {
       ecmaVersion: 'latest',
