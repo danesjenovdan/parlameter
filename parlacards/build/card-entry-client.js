@@ -2,7 +2,7 @@ import { createApp } from 'vue';
 import { createI18n } from 'vue-i18n';
 import { merge } from 'lodash-es';
 import * as Sentry from '@sentry/vue';
-// eslint-disable-next-line import/no-unresolved
+// eslint-disable-next-line import-x/no-unresolved
 import Card from '@/{cardName}/card.vue';
 
 const { contextData, i18nData } = window.__INITIAL_STATE__;
@@ -36,6 +36,8 @@ Sentry.init({
     // Chrome on iOS
     '__gCrWeb',
     'Maximum call stack size exceeded',
+    /^Error: La$/,
+    /^La$/,
     // iOS WebView
     'window.webkit.messageHandlers',
     // Facebook and Instagram webviews

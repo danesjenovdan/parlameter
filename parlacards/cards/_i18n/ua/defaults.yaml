@@ -122,8 +122,23 @@ notification-steps:
     thirdbullet: Največ enkrat na mesec
   - textfirst: Zaupaj nam e-naslov, na katerega ti naj pošiljamo obvestila.
     textsecond: >-
-      Strinjam se, da mi Danes je nov dan po e-pošti pošilja obvestila, ko se
-      izbrane besede ali besedne zveze uporabijo pri delu državnega zbora.
+      S klikom na »Prijavi me« soglašate, da
+      <a
+        href="https://danesjenovdan.si/"
+        target="_blank"
+        class="funblue-light-hover"
+        >Danes je nov dan</a
+      >
+      vaš e-naslov uporablja za pošiljanje obvestil, ko se izbrane
+      besede ali besedne zveze uporabijo pri delu državnega zbora. Od
+      prejemanja se lahko kadarkoli odjavite s klikom na povezavo za
+      odjavo v prejetem sporočilu. Več informacij najdete v
+      <a
+        href="https://danesjenovdan.si/politika-zasebnosti-in-varstva-osebnih-podatkov/"
+        target="_blank"
+        class="funblue-light-hover"
+        >Politiki zasebnosti</a
+      >.
     submit: Prijavi me
   - textfirst: Zabeleženo!
     textsecond: >-
@@ -472,8 +487,8 @@ accepted: прийнято
 rejected: відхилено
 gov-side: Коаліція чи Опозиція
 summary: Звіт
-summary-created-info-ai: Povzetek ustvarjen {date} z modelom {model} iz besedila dokumenta {document}.
-summary-created-info-human: Povzetek ustvarjen {date} ročno iz besedila dokumenta {document}.
+summary-created-info-ai: "Povzetek ustvarjen {date} z modelom {model} iz besedila dokumentov: {documents}."
+summary-created-info-human: "Povzetek ustvarjen {date} ročno iz besedila dokumentov: {documents}."
 all-mps: Усі народні депутати
 whole-term: Повний термін повноважень
 last-year: Попередній рік
