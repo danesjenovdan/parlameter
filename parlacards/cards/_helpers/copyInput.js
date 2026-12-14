@@ -1,13 +1,12 @@
 export default (inputElement) => {
   inputElement.select();
-  let succeeded = false;
   try {
-    succeeded = document.execCommand('copy');
+    const done = document.execCommand('copy');
+    inputElement.blur();
+    return done;
   } catch (e) {
     // eslint-disable-next-line no-console
     console.log('copy to clipboard failed', e);
     return false;
   }
-  inputElement.blur();
-  return succeeded;
 };

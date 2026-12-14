@@ -32,8 +32,7 @@
         <a
           :href="getSessionTranscriptLink(session)"
           class="funblue-light-hover"
-          >{{ getSessionName(session) }}</a
-        ><br />
+          >{{ getSessionName(session) }}</a><br />
         <span class="date">{{ formatDate(speech.start_time) }}</span>
       </div>
     </div>

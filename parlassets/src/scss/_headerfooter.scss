@@ -489,6 +489,22 @@ footer.footer {
             }
           }
 
+          .newsletter-disclaimer {
+            font-size: 12px;
+            line-height: 1.2;
+            color: var(--color-text);
+
+            a {
+              font-weight: 500;
+              color: inherit;
+              text-decoration: underline;
+
+              &:hover {
+                text-decoration: none;
+              }
+            }
+          }
+
           .submit-button {
             padding: 5px 20px;
             background: colors.$tab-passive;

@@ -8,8 +8,9 @@
           :href="getSessionVotesLink(results.session)"
           class="funblue-light-hover"
         >
-          {{ results.session?.name }} </a
-        ><span v-if="results.session?.start_time" class="date"
+          {{ results.session?.name }}</a><span
+          v-if="results.session?.start_time"
+          class="date"
           >, {{ formatDate(results.session?.start_time) }}</span
         >
       </div>
