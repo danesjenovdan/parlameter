@@ -89,8 +89,7 @@
         <div :class="['results-count', { shown: showResultsCount }]">
           <div>
             {{ $t('comparator-vote-count') }}
-            <span>{{ card.objectCount }}</span
-            >.
+            <span>{{ card.objectCount }}</span>.
           </div>
           <div>
             <i18n-t keypath="comparator-vote-percentage">

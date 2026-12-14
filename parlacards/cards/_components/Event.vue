@@ -15,8 +15,10 @@
               <a
                 :href="getPersonOrPartyLink(author)"
                 class="funblue-light-hover"
-                >{{ getPersonOrPartyName(author) }}</a
-              ><span v-if="index + 1 < authors.length">, </span>
+                >{{ getPersonOrPartyName(author) }}</a><span
+                v-if="index + 1 < authors.length"
+                >,
+              </span>
             </span>
           </span>
         </template>

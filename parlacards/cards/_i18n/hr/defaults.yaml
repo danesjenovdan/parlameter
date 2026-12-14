@@ -29,8 +29,23 @@ notification-steps:
     thirdbullet: Najviše jednom mjesečno
   - textfirst: Dajte nam e-mail adresu na koju želite da vam šaljemo obavijesti.
     textsecond: >-
-      Slažem se da mi Danas je novi dan u ime Gonga šalje obavijesti e-mailom kada
-      se odabrane riječi ili fraze spomenu u Gradskoj skupštini.
+      S klikom na »Prijavi me« soglašate, da
+      <a
+        href="https://danesjenovdan.si/"
+        target="_blank"
+        class="funblue-light-hover"
+        >Danes je nov dan</a
+      >
+      vaš e-naslov uporablja za pošiljanje obvestil, ko se izbrane
+      besede ali besedne zveze uporabijo pri delu državnega zbora. Od
+      prejemanja se lahko kadarkoli odjavite s klikom na povezavo za
+      odjavo v prejetem sporočilu. Več informacij najdete v
+      <a
+        href="https://danesjenovdan.si/politika-zasebnosti-in-varstva-osebnih-podatkov/"
+        target="_blank"
+        class="funblue-light-hover"
+        >Politiki zasebnosti</a
+      >.
     submit: Prijavi me
   - textfirst: Zabilježeno!
     textsecond: >-
@@ -502,8 +517,8 @@ accepted: doneseni
 rejected: odbijen
 gov-side: Vlada
 summary: Sažetak
-summary-created-info-ai: Povzetek ustvarjen {date} z modelom {model} iz besedila dokumenta {document}.
-summary-created-info-human: Povzetek ustvarjen {date} ročno iz besedila dokumenta {document}.
+summary-created-info-ai: "Povzetek ustvarjen {date} z modelom {model} iz besedila dokumentov: {documents}."
+summary-created-info-human: "Povzetek ustvarjen {date} ročno iz besedila dokumentov: {documents}."
 all-mps: Sve zastupnice
 whole-term: Cijeli mandat
 last-year: Posljednjih godinu dana
