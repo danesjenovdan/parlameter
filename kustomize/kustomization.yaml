@@ -27,16 +27,16 @@ resources:
 images:
   - name: parladata-zagreb
     newName: rg.fr-par.scw.cloud/djnd/parladata-zagreb
-    newTag: '3036445f77f4fd68396ed0a5b0b46325ae5b4cf0'
+    newTag: 'a7cade631659e4eac25e60bc6d2ee9c6d01bda26'
   - name: parlasolr-zagreb
     newName: rg.fr-par.scw.cloud/djnd/parlasolr-zagreb
-    newTag: '3036445f77f4fd68396ed0a5b0b46325ae5b4cf0'
+    newTag: 'a7cade631659e4eac25e60bc6d2ee9c6d01bda26'
   - name: parlacards-zagreb
     newName: rg.fr-par.scw.cloud/djnd/parlacards-zagreb
-    newTag: '3036445f77f4fd68396ed0a5b0b46325ae5b4cf0'
+    newTag: 'a7cade631659e4eac25e60bc6d2ee9c6d01bda26'
   - name: parlasite-zagreb
     newName: rg.fr-par.scw.cloud/djnd/parlasite-zagreb
-    newTag: '3036445f77f4fd68396ed0a5b0b46325ae5b4cf0'
+    newTag: 'a7cade631659e4eac25e60bc6d2ee9c6d01bda26'
   - name: parlassets-zagreb
     newName: rg.fr-par.scw.cloud/djnd/parlassets-zagreb
-    newTag: '3036445f77f4fd68396ed0a5b0b46325ae5b4cf0'
+    newTag: 'a7cade631659e4eac25e60bc6d2ee9c6d01bda26'
