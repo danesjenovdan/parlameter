@@ -6,7 +6,10 @@
         <div v-if="vote.has_outliers" class="lightning-badge"></div>
         <div v-if="!vote.has_named_votes" class="hand-badge"></div>
       </div>
-      <a :href="getVoteLink(vote, session)" class="show clearfix">
+      <a
+        :href="getVoteLink(vote, session)"
+        class="vote-list-item-link show clearfix"
+      >
         <div class="col-md-1 icon-col">
           <div :class="passedClass">
             <p>
@@ -273,6 +276,11 @@ export default {
     }
   }
 
+  .vote-list-item-link {
+    display: block;
+    padding-block: 10px;
+  }
+
   .session_votes .progress.smallbar {
     height: 15px;
   }
@@ -280,7 +288,7 @@ export default {
   .session_votes {
     font-size: 30px;
     line-height: 40px;
-    margin: 15px 0 10px 0;
+    margin: 0;
 
     .type {
       font-size: 14px;
@@ -295,7 +303,7 @@ export default {
 
   .accepted {
     line-height: normal;
-    height: 95px;
+    height: 75px;
 
     p {
       position: relative;
@@ -328,7 +336,7 @@ export default {
   }
 
   .session_title {
-    height: 95px;
+    height: 75px;
     margin: 0;
     display: flex;
     flex-direction: column;

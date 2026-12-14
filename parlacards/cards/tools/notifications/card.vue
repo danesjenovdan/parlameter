@@ -170,14 +170,12 @@
                 />
               </label>
             </div>
-            <div class="input-container">
-              <div class="form-element-checkbox is-check">
-                <input id="consent" type="checkbox" class="checkbox" required />
-                <label for="consent">{{
-                  $t('notification-steps[3].textsecond')
-                }}</label>
-              </div>
-            </div>
+            <!-- eslint-disable vue/no-v-html -->
+            <div
+              class="disclaimer"
+              v-html="$t('notification-steps[3].textsecond')"
+            ></div>
+            <!-- eslint-enable vue/no-v-html -->
           </div>
         </div>
 
@@ -728,6 +726,11 @@ export default {
             }
           }
         }
+      }
+
+      .disclaimer {
+        font-size: 12px;
+        line-height: 1.2;
       }
     }
   }

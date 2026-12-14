@@ -10,6 +10,32 @@ updates:
         patterns:
           - "*"
 
+  # Node.js dependencies declared in package.json / package-lock.json
+  - package-ecosystem: "npm"
+    directory: "parlacards/"
+    schedule:
+      interval: "weekly"
+    groups:
+      parlacards-dependencies:
+        patterns:
+          - "*"
+  - package-ecosystem: "npm"
+    directory: "parlassets/"
+    schedule:
+      interval: "weekly"
+    groups:
+      parlassets-dependencies:
+        patterns:
+          - "*"
+  - package-ecosystem: "npm"
+    directory: "parlasite/"
+    schedule:
+      interval: "weekly"
+    groups:
+      parlasite-dependencies:
+        patterns:
+          - "*"
+
   # Base image and other Dockerfile instructions
   - package-ecosystem: "docker"
     directory: "dockerfiles/"
