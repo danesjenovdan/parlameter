@@ -170,10 +170,12 @@
                 />
               </label>
             </div>
+            <!-- eslint-disable vue/no-v-html -->
             <div
               class="disclaimer"
               v-html="$t('notification-steps[3].textsecond')"
             ></div>
+            <!-- eslint-enable vue/no-v-html -->
           </div>
         </div>
 

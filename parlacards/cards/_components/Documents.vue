@@ -43,6 +43,7 @@ export default {
     translateGroupKeys: {
       type: Array,
       required: false,
+      default: () => [],
     },
   },
   computed: {
