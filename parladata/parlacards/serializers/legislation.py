@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from django.db.models import Q
 from rest_framework import serializers
 from rest_framework.exceptions import NotFound
@@ -8,7 +10,6 @@ from parlacards.serializers.vote import BareVoteSerializer
 from parladata.models.link import Link
 from parladata.models.summary import Summary
 from parladata.models.vote import Vote
-from datetime import datetime
 
 
 def _serialize_legislation_documents(legislation, context=None):
