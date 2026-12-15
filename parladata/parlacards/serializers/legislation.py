@@ -8,6 +8,7 @@ from parlacards.serializers.vote import BareVoteSerializer
 from parladata.models.link import Link
 from parladata.models.summary import Summary
 from parladata.models.vote import Vote
+from datetime import datetime
 
 
 def _serialize_legislation_documents(legislation, context=None):
@@ -126,14 +127,14 @@ class LegislationProcedureSerializer(CommonCachableSerializer):
             .distinct("procedure_phase", "timestamp")
             .order_by("timestamp")
         )
-        return [
+        return sorted([
             {
                 "id": consideration.id,
                 "name": consideration.procedure_phase.name,
-                "timestamp": consideration.timestamp,
+                "timestamp": consideration.timestamp if consideration.timestamp else consideration.timestamp_manual,
             }
             for consideration in considerations
-        ]
+        ], key=lambda x: x["timestamp"] if x["timestamp"] else datetime.max)
 
     def get_future_considerations(self, obj):
         last_consideration = (
