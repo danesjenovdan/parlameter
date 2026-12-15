@@ -18,6 +18,9 @@ resources:
   - parlasite/deployment.yaml
   - parlasite/ingress.yaml
   - parlasite/service.yaml
+  - parlasite-2026/deployment.yaml
+  - parlasite-2026/ingress.yaml
+  - parlasite-2026/service.yaml
 
   - parlassets/deployment.yaml
   - parlassets/ingress.yaml

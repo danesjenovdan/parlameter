@@ -11,6 +11,8 @@ const config = {
   },
   mandates: [
     // insert mandates for selector here e.g. { id: 1, name: '2018–2022', url: 'https://x.parlameter.si' },
+    { id: 1, name: '2022–2026', url: 'https://2022.medvode.parlameter.si' },
+    { id: 2, name: '2026–2030', url: 'https://medvode.parlameter.si' },
   ],
   locale: 'sl-obcina-medvode',
   leaderId: process.env.PARLASITE_LEADER_ID,

@@ -8,10 +8,10 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - medvode.parlameter.si
+        - 2022.medvode.parlameter.si
       secretName: parlasite-tls
   rules:
-    - host: medvode.parlameter.si
+    - host: 2022.medvode.parlameter.si
       http:
         paths:
           - path: /
