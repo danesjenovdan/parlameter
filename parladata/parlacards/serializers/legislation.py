@@ -220,7 +220,7 @@ class LegislationSummarySerializer(CommonCachableSerializer):
                 "updated_at": summary.created_at,
             }
             if summary.error:
-                data["error"] = "67"  # summary.error
+                data["error"] = "Napaka 67"  # summary.error
             return data
         else:
             links = Link.objects.filter(
