@@ -115,8 +115,8 @@ class Session(Timestampable):
         else:
             org = self.organizations.first()
             if org:
-                return f"{self.name}, ({org.name}) {self.mandate}"
-            return f"{self.name}, {self.mandate}"
+                return f"{self.name}, ({org.name}) {self.mandate}, {self.start_time}"
+            return f"{self.name}, {self.mandate}, {self.start_time}"
 
 
 class SessionOrganizationThrough(models.Model):
