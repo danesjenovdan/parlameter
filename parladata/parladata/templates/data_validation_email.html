@@ -88,6 +88,22 @@
         </br></br>
         {% endif %}
 
+        {% if legislation_without_status_and_with_ended_procedure %}
+        There are legislations without status and with ended procedure:</br>
+        {% for legislation in legislation_without_status_and_with_ended_procedure %}
+        <a href="{{ base_url }}{% url 'admin:parladata_law_change' legislation.id %}">{{ legislation.epa }} {{ legislation.text }}</a></br>
+        {% endfor %}
+        </br></br>
+        {% endif %}
+
+        {% if legislation_consideration_without_timestamp %}
+        There are legislation considerations without timestamp:</br>
+        {% for consideration in legislation_consideration_without_timestamp %}
+        <a href="{{ base_url }}{% url 'admin:parladata_legislationconsideration_change' consideration.id %}">{{ consideration.legislation.epa }} {{ consideration.legislation.text }}</a></br>
+        {% endfor %}
+        </br></br>
+        {% endif %}
+
     </div>
     <div>
     </div>

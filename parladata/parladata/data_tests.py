@@ -5,7 +5,16 @@ from django.contrib.auth.models import Group
 from django.db.models import Count
 
 from parlacards.utils import get_playing_fields
-from parladata.models import Mandate, Motion, Organization, Session, Speech, Vote
+from parladata.models import (
+    Law,
+    LegislationConsideration,
+    Mandate,
+    Motion,
+    Organization,
+    Session,
+    Speech,
+    Vote,
+)
 from parladata.update_utils import send_email
 
 
@@ -128,6 +137,32 @@ def check_for_motions_without_session():
     return Motion.objects.filter(session__isnull=True)
 
 
+def check_for_legislation_without_status_and_with_ended_procedure():
+    """
+    Test whether there are legislations without a status but with an ended procedure.
+    """
+    mandate = Mandate.objects.last()
+    return Law.objects.filter(
+        mandate=mandate,
+        status__name="in_procedure",
+        legislationconsideration__procedure_phase__name__in=[
+            "sprejet predlog",
+            "sprejet sklep",
+            "konec postopka",
+        ],
+    )
+
+
+def check_for_legislation_consideration_without_timestamp():
+    """
+    Test whether there are legislation considerations without a timestamp.
+    """
+    mandate = Mandate.objects.last()
+    return LegislationConsideration.objects.filter(
+        timestamp=None, timestamp_manual=None, legislation__mandate=mandate
+    )
+
+
 def check_pg_without_parser_names():
     """
     Test whether organizations with classification are missing parser names.
@@ -152,6 +187,12 @@ def run_tests():
     motions_without_vote = check_for_motion_without_vote()
     motions_without_session = check_for_motions_without_session()
     pg_without_parser_names = check_pg_without_parser_names()
+    legislation_without_status_and_with_ended_procedure = (
+        check_for_legislation_without_status_and_with_ended_procedure()
+    )
+    legislation_consideration_without_timestamp = (
+        check_for_legislation_consideration_without_timestamp()
+    )
 
     parser_permission_group = Group.objects.filter(
         name__icontains="parser_owners"
@@ -168,6 +209,8 @@ def run_tests():
         or motions_without_session
         or motions_without_vote
         or pg_without_parser_names
+        or legislation_without_status_and_with_ended_procedure
+        or legislation_consideration_without_timestamp
     ):
         for parser_owner in parser_permission_group.user_set.all():
             send_email(
@@ -184,5 +227,7 @@ def run_tests():
                     "motions_without_session": motions_without_session,
                     "motions_without_vote": motions_without_vote,
                     "pg_without_parser_names": pg_without_parser_names,
+                    "legislation_without_status_and_with_ended_procedure": legislation_without_status_and_with_ended_procedure,
+                    "legislation_consideration_without_timestamp": legislation_consideration_without_timestamp,
                 },
             )
