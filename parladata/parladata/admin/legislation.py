@@ -65,6 +65,7 @@ class LegislationConsiderationAdmin(admin.ModelAdmin):
     autocomplete_fields = ("legislation", "organization", "session", "procedure_phase")
     readonly_fields = ["created_at", "updated_at"]
     search_fields = ("procedure_phase__name",)
+    readonly_fields = ["created_at", "updated_at", "timestamp"]
 
 
 class LegislationStatusAdmin(admin.ModelAdmin):
