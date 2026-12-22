@@ -208,7 +208,13 @@ class ProcedurePhase(Timestampable):
 class LegislationConsideration(Timestampable):
     timestamp = models.DateTimeField(
         verbose_name=_("Timestamp"),
-        help_text=_("Date of the law."),
+        help_text=_("Date of the consideration."),
+        blank=True,
+        null=True,
+    )
+    timestamp_manual = models.DateTimeField(
+        verbose_name=_("Manual timestamp"),
+        help_text=_("Date of consideration in case that timestamp is not available."),
         blank=True,
         null=True,
     )
