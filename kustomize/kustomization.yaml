@@ -28,16 +28,16 @@ resources:
 images:
   - name: parladata-hrvaska
     newName: rg.fr-par.scw.cloud/djnd/parladata-hrvaska
-    newTag: '66743c9a0975be141f1e94ad5f78c713f948ec20'
+    newTag: 'b190812869634231083d0ffc8765d14b17cebece'
   - name: parlasolr-hrvaska
     newName: rg.fr-par.scw.cloud/djnd/parlasolr-hrvaska
-    newTag: '66743c9a0975be141f1e94ad5f78c713f948ec20'
+    newTag: 'b190812869634231083d0ffc8765d14b17cebece'
   - name: parlacards-hrvaska
     newName: rg.fr-par.scw.cloud/djnd/parlacards-hrvaska
-    newTag: '66743c9a0975be141f1e94ad5f78c713f948ec20'
+    newTag: 'b190812869634231083d0ffc8765d14b17cebece'
   - name: parlasite-hrvaska
     newName: rg.fr-par.scw.cloud/djnd/parlasite-hrvaska
-    newTag: '66743c9a0975be141f1e94ad5f78c713f948ec20'
+    newTag: 'b190812869634231083d0ffc8765d14b17cebece'
   - name: parlassets-hrvaska
     newName: rg.fr-par.scw.cloud/djnd/parlassets-hrvaska
-    newTag: '66743c9a0975be141f1e94ad5f78c713f948ec20'
+    newTag: 'b190812869634231083d0ffc8765d14b17cebece'
