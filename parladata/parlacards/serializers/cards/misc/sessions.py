@@ -57,7 +57,9 @@ class SessionsCardSerializer(CardSerializer):
         )
 
         # cache whole list of organizations
-        latest_updated_relevant_organization = relevant_organizations.order_by("-updated_at").first()
+        latest_updated_relevant_organization = relevant_organizations.order_by(
+            "-updated_at"
+        ).first()
 
         if not latest_updated_relevant_organization:
             return []
