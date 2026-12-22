@@ -28,16 +28,16 @@ resources:
 images:
   - name: parladata-medvode
     newName: rg.fr-par.scw.cloud/djnd/parladata-medvode
-    newTag: 'e65624eb2237b8939dc7377f61f6cadad476d63e'
+    newTag: '3367edd6b7127b40560b11b4d32774ec9c51bf8e'
   - name: parlasolr-medvode
     newName: rg.fr-par.scw.cloud/djnd/parlasolr-medvode
-    newTag: 'e65624eb2237b8939dc7377f61f6cadad476d63e'
+    newTag: '3367edd6b7127b40560b11b4d32774ec9c51bf8e'
   - name: parlacards-medvode
     newName: rg.fr-par.scw.cloud/djnd/parlacards-medvode
-    newTag: 'e65624eb2237b8939dc7377f61f6cadad476d63e'
+    newTag: '3367edd6b7127b40560b11b4d32774ec9c51bf8e'
   - name: parlasite-medvode
     newName: rg.fr-par.scw.cloud/djnd/parlasite-medvode
-    newTag: 'e65624eb2237b8939dc7377f61f6cadad476d63e'
+    newTag: '3367edd6b7127b40560b11b4d32774ec9c51bf8e'
   - name: parlassets-medvode
     newName: rg.fr-par.scw.cloud/djnd/parlassets-medvode
-    newTag: 'e65624eb2237b8939dc7377f61f6cadad476d63e'
+    newTag: '3367edd6b7127b40560b11b4d32774ec9c51bf8e'
