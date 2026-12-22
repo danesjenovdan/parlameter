@@ -189,7 +189,7 @@ class OrganizationView(viewsets.ModelViewSet):
     queryset = Organization.objects.all().order_by("id")
     filter_backends = (DjangoFilterBackend, filters.SearchFilter)
     filterset_class = OrganizationsFilterSet
-    search_fields = ("name_parser", "_name")
+    search_fields = ("parser_names", "latest_name")
 
     def create(self, request, *args, **kwargs):
         logging.warning(request.data)
