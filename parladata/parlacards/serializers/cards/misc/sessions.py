@@ -57,7 +57,12 @@ class SessionsCardSerializer(CardSerializer):
         )
 
         # cache whole list of organizations
-        timestamp = relevant_organizations.order_by("-updated_at").first().updated_at
+        latest_updated_relevant_organization = relevant_organizations.order_by("-updated_at").first()
+
+        if not latest_updated_relevant_organization:
+            return []
+
+        timestamp = latest_updated_relevant_organization.updated_at
         sessions = Session.objects.filter(organizations__in=relevant_organizations)
         session_count = sessions.count()
         latest_session = sessions.order_by("-updated_at").first()
