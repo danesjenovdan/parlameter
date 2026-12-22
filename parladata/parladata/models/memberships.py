@@ -35,8 +35,6 @@ class Membership(Timestampable):
         "Organization",
         verbose_name=_("Organization"),
         help_text=_("Select the organization that the member belongs to."),
-        blank=False,
-        null=False,
         related_name="%(class)ss_children",
         on_delete=models.CASCADE,
     )
@@ -74,8 +72,6 @@ class PersonMembership(Membership):
         "Person",
         verbose_name=_("Person"),
         help_text=_("Choose the person to whom the membership applies."),
-        blank=False,
-        null=False,
         on_delete=models.CASCADE,
         related_name="person_memberships",
     )
@@ -136,8 +132,6 @@ class OrganizationMembership(Membership):
         "Organization",
         verbose_name=_("Child organization"),
         help_text=_("The organization that is a party to the relationship"),
-        blank=True,
-        null=True,
         on_delete=models.CASCADE,
         related_name="organization_memberships",
     )
