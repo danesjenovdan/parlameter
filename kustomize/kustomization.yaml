@@ -27,16 +27,16 @@ resources:
 images:
   - name: parladata-bosna
     newName: rg.fr-par.scw.cloud/djnd/parladata-bosna
-    newTag: '82bff62329c09eb2b2809f9e2bcefb1306da2849'
+    newTag: 'e58d33058b7abe68ec7b4d077259d34ad539191c'
   - name: parlasolr-bosna
     newName: rg.fr-par.scw.cloud/djnd/parlasolr-bosna
-    newTag: '82bff62329c09eb2b2809f9e2bcefb1306da2849'
+    newTag: 'e58d33058b7abe68ec7b4d077259d34ad539191c'
   - name: parlacards-bosna
     newName: rg.fr-par.scw.cloud/djnd/parlacards-bosna
-    newTag: '82bff62329c09eb2b2809f9e2bcefb1306da2849'
+    newTag: 'e58d33058b7abe68ec7b4d077259d34ad539191c'
   - name: parlasite-bosna
     newName: rg.fr-par.scw.cloud/djnd/parlasite-bosna
-    newTag: '82bff62329c09eb2b2809f9e2bcefb1306da2849'
+    newTag: 'e58d33058b7abe68ec7b4d077259d34ad539191c'
   - name: parlassets-bosna
     newName: rg.fr-par.scw.cloud/djnd/parlassets-bosna
-    newTag: '82bff62329c09eb2b2809f9e2bcefb1306da2849'
+    newTag: 'e58d33058b7abe68ec7b4d077259d34ad539191c'
