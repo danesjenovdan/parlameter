@@ -37,6 +37,8 @@ spec:
               value: https://ljubljana.parlameter.si
             - name: VITE_PARLASITE_URL_BEFORE_2022_11_29
               value: https://2018.ljubljana.parlameter.si
+            - name: VITE_PARLASITE_URL_BEFORE_2022_11_20
+              value: https://2022.ljubljana.parlameter.si
             - name: VITE_METAIMAGES_URL
               value: https://meta-image-generator.djnd.si/parlameter
             - name: SENTRY_DSN

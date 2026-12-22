@@ -20,6 +20,10 @@ resources:
   - parlasite-2022/deployment.yaml
   - parlasite-2022/ingress.yaml
   - parlasite-2022/service.yaml
+  - parlasite-2026/deployment.yaml
+  - parlasite-2026/ingress.yaml
+  - parlasite-2026/service.yaml
+
   - parlassets/deployment.yaml
   - parlassets/ingress.yaml
   - parlassets/service.yaml

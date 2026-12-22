@@ -8,10 +8,10 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - ljubljana.parlameter.si
+        - 2022.ljubljana.parlameter.si
       secretName: parlasite-2022-tls
   rules:
-    - host: ljubljana.parlameter.si
+    - host: 2022.ljubljana.parlameter.si
       http:
         paths:
           - path: /
