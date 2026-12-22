@@ -107,6 +107,13 @@ class MergeSessionsForm(forms.Form):
     real_session = SessionChoiceField()
     duplicated_session = SessionChoiceField()
 
+    def __init__(self, *args, **kwargs):
+        super(MergeSessionsForm, self).__init__(
+            *args, **kwargs
+        )  # Call to ModelForm constructor
+        self.fields["real_session"].widget.attrs["style"] = "width:100%;"
+        self.fields["duplicated_session"].widget.attrs["style"] = "width:100%;"
+
 
 class AddBallotsForm(forms.Form):
     confirmed = forms.BooleanField(widget=HiddenInput())
