@@ -742,9 +742,9 @@ def determineSession(date_):
 
 
 def determinePerson(full_name):
-    """Checks if the person is in the attribute name_parser."""
+    """Checks if the person is in the attribute parser_names."""
 
-    person = Person.objects.filter(name_parser__icontains=full_name)
+    person = Person.objects.filter(parser_names__icontains=full_name)
     if person:
         return person[0]
     else:
