@@ -8,8 +8,10 @@
       </div>
     </div>
     <div v-if="showEpaColumn" class="column epa-col">{{ law.epa }}</div>
-    <div class="column result-col">
-      <div>
+    <div :class="['column', 'result-col', { 'trail-col': trailHtml }]">
+      <!-- eslint-disable-next-line vue/no-v-html -->
+      <div v-if="trailHtml" v-html="trailHtml"></div>
+      <div v-else>
         <div class="outcome">
           <i :class="['parlaicon', status.iconClass]" />
           <div class="text">{{ $t(status.translationKey) }}</div>
@@ -21,7 +23,9 @@
 
 <script>
 import links from '@/_mixins/links.js';
+import dateFormatter from '@/_helpers/dateFormatter.js';
 import legislationStatus from '@/_helpers/legislationStatus.js';
+import legislationTrailHtml from '@/_helpers/legislationTrail.js';
 
 export default {
   name: 'LegislationListItem',
@@ -39,6 +43,9 @@ export default {
   computed: {
     status() {
       return legislationStatus(this.law.status);
+    },
+    trailHtml() {
+      return legislationTrailHtml(this.law, this, dateFormatter);
     },
   },
 };
@@ -88,7 +95,23 @@ export default {
         margin-left: 8px;
         margin-top: 25px;
       }
+
+      &.trail-col {
+        flex: 0 0 280px;
+
+        @include breakpoints.respond-to(mobile) {
+          flex: 0 0 auto;
+          margin: 10px 0 0;
+        }
+      }
     }
   }
 }
+</style>
+
+<style lang="scss">
+// the trail is rendered with v-html, so its styles are not scoped
+@use './legislationTrail';
+
+@include legislationTrail.legislation-trail;
 </style>

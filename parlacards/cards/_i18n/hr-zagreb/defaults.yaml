@@ -625,3 +625,11 @@ legislation-procedure-phases:
   druga obravnava - MDT: Druga obravnava matičnega delovnega telesa
   druga obravnava - DZ: Druga obravnava državnega zbora
   zakonodajni referendum: Zakonodajni referendum
+legislation-trail:
+  next-phase: "Sljedeća faza: {phase}"
+  aria-label: "Faze postupka: {label}"
+  state:
+    done: završena
+    next: sljedeća faza
+    future: još nije na redu
+    rejected: postupak je zaustavljen

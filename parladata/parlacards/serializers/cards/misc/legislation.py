@@ -2,7 +2,7 @@ from django.db.models import Max, Q
 
 from parlacards.pagination import create_paginator
 from parlacards.serializers.common import CardSerializer, MandateSerializer
-from parlacards.serializers.legislation import LegislationSerializer
+from parlacards.serializers.legislation import LegislationListSerializer
 from parladata.models.legislation import (
     Law,
     LegislationClassification,
@@ -81,7 +81,7 @@ class LegislationCardSerializer(CardSerializer, LegislationMixin):
             self.context.get("GET", {}), legislation, prefix="legislation:"
         )
 
-        legislation_serializer = LegislationSerializer(
+        legislation_serializer = LegislationListSerializer(
             paged_object_list, many=True, context=self.context
         )
 
