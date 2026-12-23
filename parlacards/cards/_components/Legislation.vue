@@ -301,7 +301,9 @@ export default {
       ].filter(Boolean);
     },
     showTrail() {
-      return this.$te('legislation-trail.waiting-for');
+      return this.currentPageLegislation.some(
+        (legislation) => legislation.procedure?.phases?.length,
+      );
     },
     currentPageLegislation() {
       return this.legislationPerPage[this.page - 1] || [];
@@ -315,7 +317,7 @@ export default {
         }
 
         const trailHtml = this.showTrail
-          ? legislationTrailHtml(legislation, this)
+          ? legislationTrailHtml(legislation, this, dateFormatter)
           : null;
         const outcomeHtml = `<div class="outcome"><i class="parlaicon ${
           status.iconClass

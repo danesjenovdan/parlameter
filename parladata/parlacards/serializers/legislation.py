@@ -182,8 +182,98 @@ class LegislationProcedureSerializer(CommonCachableSerializer):
         return future_phases
 
 
+# statuses after which no further phases of the procedure are expected
+FINISHED_LEGISLATION_STATUSES = ("enacted", "adopted", "rejected", "retracted")
+
+
+def _legislation_procedure_phases(legislation):
+    """
+    Phases of the legislation procedure in order, for the legislation trail.
+
+    The order comes from the default phases of the procedure type
+    (ProcedureTypeDefaultPhase.order); each phase is marked done when the
+    legislation has a consideration in it. Considerations in phases that are
+    not among the default phases are placed by date after the last done
+    phase that came before them. A default phase without a consideration
+    that comes before a done phase is left out (the legislation did not go
+    through it), and so are all phases without a consideration once the
+    legislation has a finished status.
+    """
+
+    def consideration_date(consideration):
+        return consideration.timestamp or consideration.timestamp_manual
+
+    def date_key(timestamp, empty=datetime.min):
+        # timestamps are timezone aware, datetime.min and datetime.max are not
+        return timestamp.replace(tzinfo=None) if timestamp else empty
+
+    # the latest consideration in each phase
+    considerations = {}
+    for consideration in legislation.legislationconsideration_set.exclude(
+        procedure_phase__isnull=True
+    ).select_related("procedure_phase"):
+        current = considerations.get(consideration.procedure_phase_id)
+        if current is None or date_key(consideration_date(consideration)) >= date_key(
+            consideration_date(current)
+        ):
+            considerations[consideration.procedure_phase_id] = consideration
+
+    default_phases = (
+        [
+            default_phase.procedure_phase
+            for default_phase in legislation.procedure_type.default_phases.order_by(
+                "order"
+            ).select_related("procedure_phase")
+        ]
+        if legislation.procedure_type
+        else []
+    )
+    final_phase_id = default_phases[-1].id if default_phases else None
+
+    def phase_item(phase):
+        consideration = considerations.get(phase.id)
+        return {
+            "id": phase.id,
+            "name": phase.name,
+            "timestamp": consideration_date(consideration) if consideration else None,
+            "done": consideration is not None,
+            "final": phase.id == final_phase_id,
+        }
+
+    def sort_date(item):
+        return date_key(item["timestamp"], datetime.max)
+
+    phases = [phase_item(phase) for phase in default_phases]
+    default_phase_ids = {phase.id for phase in default_phases}
+    other_phases = sorted(
+        (
+            phase_item(consideration.procedure_phase)
+            for phase_id, consideration in considerations.items()
+            if phase_id not in default_phase_ids
+        ),
+        key=sort_date,
+    )
+    for other in other_phases:
+        position = 0
+        for index, item in enumerate(phases):
+            if item["done"] and sort_date(item) <= sort_date(other):
+                position = index + 1
+        phases.insert(position, other)
+
+    last_done = max((i for i, item in enumerate(phases) if item["done"]), default=-1)
+    finished = (
+        legislation.status is not None
+        and legislation.status.name in FINISHED_LEGISLATION_STATUSES
+    )
+    return [
+        item
+        for index, item in enumerate(phases)
+        if item["done"] or (index > last_done and not finished)
+    ]
+
+
 class LegislationListSerializer(LegislationSerializer):
-    """Legislation in lists, with the procedure for the legislation trail."""
+    """Legislation in lists, with the procedure phases for the legislation trail."""
 
     procedure = serializers.SerializerMethodField()
 
@@ -191,7 +281,12 @@ class LegislationListSerializer(LegislationSerializer):
         return f'LegislationListSerializer_{legislation.id}_{legislation.updated_at.strftime("%Y-%m-%dT%H:%M:%S")}'
 
     def get_procedure(self, obj):
-        return LegislationProcedureSerializer(obj, context=self.context).data
+        return {
+            "procedure_type": (
+                obj.procedure_type.name if obj.procedure_type else None
+            ),
+            "phases": _legislation_procedure_phases(obj),
+        }
 
 
 class LegislationSummarySerializer(CommonCachableSerializer):

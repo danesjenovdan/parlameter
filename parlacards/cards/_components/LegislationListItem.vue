@@ -23,6 +23,7 @@
 
 <script>
 import links from '@/_mixins/links.js';
+import dateFormatter from '@/_helpers/dateFormatter.js';
 import legislationStatus from '@/_helpers/legislationStatus.js';
 import legislationTrailHtml from '@/_helpers/legislationTrail.js';
 
@@ -44,7 +45,7 @@ export default {
       return legislationStatus(this.law.status);
     },
     trailHtml() {
-      return legislationTrailHtml(this.law, this);
+      return legislationTrailHtml(this.law, this, dateFormatter);
     },
   },
 };
