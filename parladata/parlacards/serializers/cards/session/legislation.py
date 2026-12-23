@@ -1,7 +1,7 @@
 from parlacards.pagination import create_paginator
 from parlacards.serializers.cards.misc.legislation import LegislationMixin
 from parlacards.serializers.common import CardSerializer, MandateSerializer
-from parlacards.serializers.legislation import LegislationSerializer
+from parlacards.serializers.legislation import LegislationListSerializer
 
 
 class SessionLegislationCardSerializer(CardSerializer, LegislationMixin):
@@ -24,7 +24,7 @@ class SessionLegislationCardSerializer(CardSerializer, LegislationMixin):
             self.context.get("GET", {}), legislation, prefix="legislation:"
         )
 
-        legislation_serializer = LegislationSerializer(
+        legislation_serializer = LegislationListSerializer(
             paged_object_list, many=True, context=self.context
         )
 

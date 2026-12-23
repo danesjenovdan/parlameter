@@ -51,8 +51,8 @@ from parlacards.serializers.legislation import (
     LegislationBasicInfoDetailSerializer,
     LegislationDetailSerializer,
     LegislationInfoSerializer,
+    LegislationListSerializer,
     LegislationProcedureSerializer,
-    LegislationSerializer,
     LegislationSummarySerializer,
     _serialize_legislation_documents,
 )
@@ -1013,7 +1013,7 @@ class MandateLegislationCardSerializer(CardSerializer):
             )
 
         # serialize legislation
-        legislation_serializer = LegislationSerializer(
+        legislation_serializer = LegislationListSerializer(
             paged_object_list, many=True, context=self.context
         )
 

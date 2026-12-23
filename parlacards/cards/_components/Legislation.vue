@@ -92,6 +92,7 @@ import Pagination from '@/_components/Pagination.vue';
 import dateFormatter from '@/_helpers/dateFormatter.js';
 import { LEGISLATION_PER_PAGE } from '@/_helpers/constants.js';
 import legislationStatus from '@/_helpers/legislationStatus.js';
+import legislationTrailHtml from '@/_helpers/legislationTrail.js';
 
 export default {
   name: 'Legislation',
@@ -293,9 +294,14 @@ export default {
         {
           id: 'status',
           label: this.$t('status'),
-          additionalClass: 'status-col',
+          additionalClass: this.showTrail
+            ? 'status-col trail-col'
+            : 'status-col',
         },
       ].filter(Boolean);
+    },
+    showTrail() {
+      return this.$te('legislation-trail.waiting-for');
     },
     currentPageLegislation() {
       return this.legislationPerPage[this.page - 1] || [];
@@ -308,6 +314,9 @@ export default {
           dateString = 'N/A';
         }
 
+        const trailHtml = this.showTrail
+          ? legislationTrailHtml(legislation, this)
+          : null;
         const outcomeHtml = `<div class="outcome"><i class="parlaicon ${
           status.iconClass
         }"></i><div class="text">${this.$t(status.translationKey)}</div></div>`;
@@ -322,7 +331,7 @@ export default {
           // { html: dataIconsHtml },
           this.showEpaColumn ? { text: legislation.epa } : null,
           { text: dateString },
-          { html: outcomeHtml },
+          { html: trailHtml || outcomeHtml },
         ].filter(Boolean);
       });
     },
@@ -527,6 +536,23 @@ export default {
           display: none;
         }
       }
+
+      &.trail-col {
+        @include breakpoints.respond-to(desktop) {
+          flex: 0 0 280px;
+        }
+      }
+    }
+  }
+
+  .item:has(> .trail-col) {
+    @include breakpoints.respond-to(mobile) {
+      flex-wrap: wrap;
+
+      > .column.trail-col {
+        flex: 0 0 100%;
+        margin: 10px 0 0;
+      }
     }
   }
 
@@ -551,4 +577,11 @@ export default {
     }
   }
 }
+</style>
+
+<style lang="scss">
+// the trail is rendered with v-html, so its styles are not scoped
+@use './legislationTrail';
+
+@include legislationTrail.legislation-trail;
 </style>

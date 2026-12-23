@@ -182,6 +182,18 @@ class LegislationProcedureSerializer(CommonCachableSerializer):
         return future_phases
 
 
+class LegislationListSerializer(LegislationSerializer):
+    """Legislation in lists, with the procedure for the legislation trail."""
+
+    procedure = serializers.SerializerMethodField()
+
+    def calculate_cache_key(self, legislation):
+        return f'LegislationListSerializer_{legislation.id}_{legislation.updated_at.strftime("%Y-%m-%dT%H:%M:%S")}'
+
+    def get_procedure(self, obj):
+        return LegislationProcedureSerializer(obj, context=self.context).data
+
+
 class LegislationSummarySerializer(CommonCachableSerializer):
     summary = serializers.SerializerMethodField()
     created_at = serializers.DateTimeField()
